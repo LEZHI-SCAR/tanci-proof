@@ -65,21 +65,26 @@ window.Narrator = (function () {
     return new Promise(resolve => {
       const s = sents[si];
       if (!s) return resolve();
-      // 说书韵律：句内轻变调；句尾降势
       const u = new SpeechSynthesisUtterance(s.text);
       const v = pickVoice();
       if (v) u.voice = v;
       u.lang = v ? v.lang : "zh-CN";
-      u.rate = 0.92 + 0.05 * (si % 2);           // 0.92 / 0.97 交替
-      u.volume = 1;                               // 显式最大音量
+      u.rate = 0.92 + 0.05 * (si % 2);
+      u.volume = 1;
       u.pitch = 0.98 + 0.07 * (si % 3) - (/[。！？]/.test(s.text.slice(-1)) ? 0.04 : 0);
       duck(MUSIC_SPEAK);
-      let done = false;
-      u.onstart = () => { playing = true; highlight(si); };
-      u.onend = () => {
-        if (!done) { done = true; duck(MUSIC_IDLE); resolve(); }
+      let done = false, started = false;
+      const finish = () => {
+        if (!done) { done = true; clearTimeout(wd1); clearTimeout(wd2);
+                     duck(MUSIC_IDLE); resolve(); }
       };
-      u.onerror = () => { if (!done) { done = true; duck(MUSIC_IDLE); resolve(); } };
+      // 看门狗1：1.5s 未开始（ utterance 被静默丢弃）→ 跳过此句继续
+      const wd1 = setTimeout(() => { if (!started) finish(); }, 1500);
+      // 看门狗2：按字数估算的上限，防 onend 永不触发卡死整条链
+      const wd2 = setTimeout(finish, 1500 + s.text.length * 220 + 2000);
+      u.onstart = () => { started = true; playing = true; highlight(si); };
+      u.onend = finish;
+      u.onerror = finish;
       speechSynthesis.speak(u);
     });
   }
@@ -97,6 +102,7 @@ window.Narrator = (function () {
     if (musicOn) bg.play().catch(() => {});
     duck(MUSIC_IDLE);
     speechSynthesis.cancel();
+    await new Promise(r => setTimeout(r, 180));   // cancel→speak 竞态规避
     for (idx = 0; idx < sents.length && playing; idx++) {
       await speakSentence(idx);
       // 句间停顿：句号长、逗号短

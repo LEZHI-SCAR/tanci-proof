@@ -87,3 +87,10 @@ ngram3.json
 cand_wide.json
 word_freq.json
 parsed.json
+# ★ 工作台证据图入库（D-⑱ 交付必需：3443 张 / 26MB）
+#   注意：上面对 packs/*/zoom/ 和 *.png 的排除在此被显式放行；
+#   Git 例外必须先放开目录本身，否则目录内的文件规则不生效。
+!work/d_adjudicate/packs/jinyuan/zoom/
+!work/d_adjudicate/packs/yuchuanyuan/zoom/
+!work/d_adjudicate/packs/jinyuan/zoom/*.png
+!work/d_adjudicate/packs/yuchuanyuan/zoom/*.png

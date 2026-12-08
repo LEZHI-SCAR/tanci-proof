@@ -15,12 +15,20 @@ window.Narrator = (function () {
   let musicOn = true;
   const MUSIC_SPEAK = 0.10, MUSIC_IDLE = 0.45;
 
-  function pickVoice() {
-    const vs = speechSynthesis.getVoices().filter(v => /^zh|cmn/i.test(v.lang));
-    // 偏好男声/叙事感：名字含 云希/云健/云杰/Yunxi/Yunjian/Kangkang/NEOME
-    const pref = vs.find(v => /Yunjian|云健|Yunxi|云希|Kangkang|康康|Yunyang/.test(v.name));
-    return pref || vs[0] || null;
+  let ZH_VOICES = [];
+  function refreshVoices() {
+    ZH_VOICES = speechSynthesis.getVoices().filter(v => /^zh|cmn/i.test(v.lang));
   }
+  refreshVoices();
+  if (typeof speechSynthesis !== "undefined")
+    speechSynthesis.onvoiceschanged = refreshVoices;   // 语音列表异步加载
+  function pickVoice() {
+    if (!ZH_VOICES.length) refreshVoices();
+    // 偏好男声/叙事感：名字含 云希/云健/云杰/Yunxi/Yunjian/Kangkang/NEOME
+    const pref = ZH_VOICES.find(v => /Yunjian|云健|Yunxi|云希|Kangkang|康康|Yunyang/.test(v.name));
+    return pref || ZH_VOICES[0] || null;
+  }
+  window.__zhVoiceCount = () => { refreshVoices(); return ZH_VOICES.length; };
 
   function setMode(m) { mode = m; }
   function setMusic(on) {
@@ -63,6 +71,7 @@ window.Narrator = (function () {
       if (v) u.voice = v;
       u.lang = v ? v.lang : "zh-CN";
       u.rate = 0.92 + 0.05 * (si % 2);           // 0.92 / 0.97 交替
+      u.volume = 1;                               // 显式最大音量
       u.pitch = 0.98 + 0.07 * (si % 3) - (/[。！？]/.test(s.text.slice(-1)) ? 0.04 : 0);
       duck(MUSIC_SPEAK);
       let done = false;

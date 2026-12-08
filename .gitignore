@@ -199,3 +199,13 @@ parsed.json
 !/verse_layer.py
 !/zhconv.py
 !/config_paths.py
+
+# ★★★ 公有领域古本扫描件入库（2026-12-08）
+# scans/ 下 80 件经 Commons API 逐件核实为 Public domain 的 DJVU/PDF 原件（608 MB）。
+# 上面 *.pdf 等规则会误伤，这里显式放行 scans/ 目录及其内的扫描件。
+!scans/
+!scans/*/
+!scans/**/*.djvu
+!scans/**/*.pdf
+!scans/README.md
+!scans/manifest.json

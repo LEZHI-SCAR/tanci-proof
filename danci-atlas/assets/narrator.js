@@ -15,6 +15,30 @@ window.Narrator = (function () {
   let musicOn = true;
   const MUSIC_SPEAK = 0.10, MUSIC_IDLE = 0.45;
 
+  // ── 七言格律停顿（2/2/3）：把格律直接写进朗读文本 ──
+  // Web Speech 不支持 SSML，改为在每 7 字韵句的第 2、4 字后插逗号，
+  // TTS 引擎见逗号自然停顿；不足 7 字的散文串保持原标点不动。
+  function addMeter(text) {
+    const HAN = /[\u4e00-\u9fff]/;
+    let out = "", buf = "";
+    const flush = () => {
+      if (!buf) return;
+      const g = Math.floor(buf.length / 7);
+      if (g === 0) { out += buf; buf = ""; return; }
+      for (let i = 0; i < g; i++) {
+        const s7 = buf.slice(i * 7, i * 7 + 7);
+        out += s7.slice(0, 2) + "，" + s7.slice(2, 4) + "，" + s7.slice(4);
+      }
+      out += buf.slice(g * 7);
+      buf = "";
+    };
+    for (const ch of text) {
+      if (HAN.test(ch)) buf += ch;
+      else { flush(); out += ch; }
+    }
+    flush();
+    return out;
+  }
   let ZH_VOICES = [];
   function refreshVoices() {
     ZH_VOICES = speechSynthesis.getVoices().filter(v => /^zh|cmn/i.test(v.lang));
@@ -65,7 +89,7 @@ window.Narrator = (function () {
     return new Promise(resolve => {
       const s = sents[si];
       if (!s) return resolve();
-      const u = new SpeechSynthesisUtterance(s.text);
+      const u = new SpeechSynthesisUtterance(addMeter(s.text));
       const v = pickVoice();
       if (v) u.voice = v;
       u.lang = v ? v.lang : "zh-CN";

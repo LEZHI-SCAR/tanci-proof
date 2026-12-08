@@ -344,8 +344,8 @@ window.LiveOCR = (function () {
     const natAll = toNat(neutral).filter(b =>
       (b.x1 - b.x0) * (b.y1 - b.y0) < pageArea * 0.25);
     const tall = natAll.filter(b => (b.y1 - b.y0) > (b.x1 - b.x0) * 1.3).length;
-    const verticalPage = natAll.length &&
-      tall >= natAll.length * 0.5;
+    const verticalPage = (natAll.length && tall >= natAll.length * 0.5) ||
+      cv.height / cv.width > 2.5;   // 细长图（单栏裁剪）直接走投影
     const natBoxes = natAll;
     console.log("DBG 方向:", verticalPage ? "竖排" : "横排", " 框数:", natAll.length);
     const pg = pageGray(cv);
@@ -354,21 +354,30 @@ window.LiveOCR = (function () {
     const jobs = [];
     const units = [];
     if (verticalPage) {
-      // 豎排頁：整頁投影切列，每列切字格 → 5 字拼行 rec
-      // y 範圍收進頁內區（上讓 6% 下讓 5%——避開書口/邊框裝飾）
+      // 豎排頁混合策略：
+      // A) det 錨點 + 行帶內投影取列（玉釧緣类规整刻本，实測最通讀）
+      // B) 錨點失敗（平均每框 < 6 格）→ 整頁投影切列兜底（版框重的書）
       const yTop = Math.round(cv.height * 0.06);
       const yBot = Math.round(cv.height * 0.95);
-      const cols = pageColumns(pg, yTop, yBot);
-      console.log("DBGV 投影列数:", cols.length);
-      for (const [xa, xb] of cols) {
-        const u = { box: { x0: xa, y0: yTop, x1: xb, y1: yBot },
+      let aJobs = 0, aUnits = 0;
+      for (const b of natBoxes) {
+        const bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+        if (bh <= bw * 1.3) continue;
+        const ya0 = Math.max(0, Math.round(b.y0));
+        const yb0 = Math.min(cv.height, Math.round(b.y1));
+        const cx = Math.round((b.x0 + b.x1) / 2);
+        const cr = colRange(pg, ya0, yb0, cx);
+        if (!cr) continue;
+        const u = { box: { x0: cr[0], y0: ya0, x1: cr[1], y1: yb0 },
                     vertical: true, chunkIdxs: [] };
-        const cells = rowCells(pg, xa, xb, yTop, yBot);
+        const cells = rowCells(pg, cr[0], cr[1], ya0, yb0);
         const tiles = [];
         for (const [ya, yb] of cells) {
-          const t = prepGlyph(pg, xa, xb, ya, yb);
+          const t = prepGlyph(pg, cr[0], cr[1], ya, yb);
           if (t) tiles.push(t);
         }
+        if (!tiles.length) continue;
+        aUnits++;
         for (let i = 0; i < tiles.length; i += 5) {
           const grp = tiles.slice(i, i + 5);
           const Wc = grp.reduce((a, t) => a + t.width, 0);
@@ -382,6 +391,39 @@ window.LiveOCR = (function () {
           u.chunkIdxs.push(jobs.length - 1);
         }
         units.push(u);
+      }
+      aJobs = jobs.length;
+      const avg = aUnits ? jobs.length / aUnits : 0;
+      if (aUnits < 3 || avg < 2) {   // 每框平均不足 2 块拼行 = 切格失败
+        // 兜底 B：整頁投影切列
+        jobs.length = 0; units.length = 0;
+        const cols = pageColumns(pg, yTop, yBot);
+        console.log("DBGV 錨點不足（框", aUnits, "均", avg.toFixed(1), "）→ 投影列", cols.length);
+        for (const [xa, xb] of cols) {
+          const u = { box: { x0: xa, y0: yTop, x1: xb, y1: yBot },
+                      vertical: true, chunkIdxs: [] };
+          const cells = rowCells(pg, xa, xb, yTop, yBot);
+          const tiles = [];
+          for (const [ya, yb] of cells) {
+            const t = prepGlyph(pg, xa, xb, ya, yb);
+            if (t) tiles.push(t);
+          }
+          for (let i = 0; i < tiles.length; i += 5) {
+            const grp = tiles.slice(i, i + 5);
+            const Wc = grp.reduce((a, t) => a + t.width, 0);
+            const line = document.createElement("canvas");
+            line.width = Wc; line.height = 48;
+            const lx = line.getContext("2d");
+            lx.fillStyle = "#ffffff"; lx.fillRect(0, 0, Wc, 48);
+            let xx = 0;
+            for (const t of grp) { lx.drawImage(t, xx, 0); xx += t.width; }
+            jobs.push({ img: line });
+            u.chunkIdxs.push(jobs.length - 1);
+          }
+          units.push(u);
+        }
+      } else {
+        console.log("DBGV 錨點路徑：框", aUnits, "均", avg.toFixed(1), "格");
       }
     } else for (const b of natBoxes) {
       const bw = b.x1 - b.x0, bh = b.y1 - b.y0;

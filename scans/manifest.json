@@ -1,0 +1,642 @@
+[
+ {
+  "book": "麒麟豹",
+  "file": "CADAL07015351 麒麟豹.djvu",
+  "size": 19416271,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL07015351_%E9%BA%92%E9%BA%9F%E8%B1%B9.djvu",
+  "id": "CADAL07015351"
+ },
+ {
+  "book": "麒麟豹",
+  "file": "SSID-11387890 麒麟豹.pdf",
+  "size": 21707197,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASSID-11387890_%E9%BA%92%E9%BA%9F%E8%B1%B9.pdf",
+  "id": "SSID-11387890"
+ },
+ {
+  "book": "天宝图",
+  "file": "NLC416-10jh001382-94155 天宝图.pdf",
+  "size": 8696715,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ANLC416-10jh001382-94155_%E5%A4%A9%E5%AF%B6%E5%9C%96.pdf",
+  "id": "NLC416-10jh001382-94155"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030281 绣像文武香球（卷一）.djvu",
+  "size": 5716134,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030281_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E4%B8%80%EF%BC%89.djvu",
+  "id": "CADAL13030281"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030282 绣像文武香球（卷二）.djvu",
+  "size": 4769470,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030282_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13030282"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030283 绣像文武香球（卷三）.djvu",
+  "size": 5650544,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030283_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E4%B8%89%EF%BC%89.djvu",
+  "id": "CADAL13030283"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030284 绣像文武香球（卷四）.djvu",
+  "size": 5671320,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030284_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E5%9B%9B%EF%BC%89.djvu",
+  "id": "CADAL13030284"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030285 绣像文武香球（卷五）.djvu",
+  "size": 5082734,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030285_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E4%BA%94%EF%BC%89.djvu",
+  "id": "CADAL13030285"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030286 绣像文武香球（卷六）.djvu",
+  "size": 4978128,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030286_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E5%85%AD%EF%BC%89.djvu",
+  "id": "CADAL13030286"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030287 绣像文武香球（卷七）.djvu",
+  "size": 5348882,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030287_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13030287"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030288 绣像文武香球（卷八）.djvu",
+  "size": 5147804,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030288_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu",
+  "id": "CADAL13030288"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030289 绣像文武香球（卷九）.djvu",
+  "size": 6769924,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030289_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E4%B9%9D%EF%BC%89.djvu",
+  "id": "CADAL13030289"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030290 绣像文武香球（卷十）.djvu",
+  "size": 6595098,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030290_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13030290"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030291 绣像文武香球（卷十一）.djvu",
+  "size": 5958134,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030291_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E5%8D%81%E4%B8%80%EF%BC%89.djvu",
+  "id": "CADAL13030291"
+ },
+ {
+  "book": "文武香球",
+  "file": "CADAL13030292 绣像文武香球（卷十二）.djvu",
+  "size": 4528472,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030292_%E7%B9%A1%E5%83%8F%E6%96%87%E6%AD%A6%E9%A6%99%E7%90%83%EF%BC%88%E5%8D%B7%E5%8D%81%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13030292"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030273 绣像福寿大红袍（卷八）.djvu",
+  "size": 4202644,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030273_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu",
+  "id": "CADAL13030273"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030274 绣像福寿大红袍（卷十）.djvu",
+  "size": 4055372,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030274_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13030274"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030275 绣像福寿大红袍（卷八至卷九）.djvu",
+  "size": 4758262,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030275_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AB%E8%87%B3%E5%8D%B7%E4%B9%9D%EF%BC%89.djvu",
+  "id": "CADAL13030275"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030276 绣像福寿大红袍（卷七）.djvu",
+  "size": 3491234,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030276_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13030276"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030277 绣像福寿大红袍（卷六至卷七）.djvu",
+  "size": 4259466,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030277_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%85%AD%E8%87%B3%E5%8D%B7%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13030277"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030278 绣像福寿大红袍（卷七至卷八）.djvu",
+  "size": 4342802,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030278_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B8%83%E8%87%B3%E5%8D%B7%E5%85%AB%EF%BC%89.djvu",
+  "id": "CADAL13030278"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030279 绣像福寿大红袍（卷九至卷十）.djvu",
+  "size": 4766170,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030279_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B9%9D%E8%87%B3%E5%8D%B7%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13030279"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030456 绣像福寿大红袍（卷一上）.djvu",
+  "size": 4016934,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030456_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B8%80%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030456"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030457 绣像福寿大红袍（卷一下至卷二上）.djvu",
+  "size": 4126386,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030457_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B8%80%E4%B8%8B%E8%87%B3%E5%8D%B7%E4%BA%8C%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030457"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030458 绣像福寿大红袍（卷二下）.djvu",
+  "size": 4483748,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030458_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%BA%8C%E4%B8%8B%EF%BC%89.djvu",
+  "id": "CADAL13030458"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030459 绣像福寿大红袍（卷三上）.djvu",
+  "size": 4480530,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030459_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B8%89%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030459"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030460 绣像福寿大红袍（卷三下至卷四上）.djvu",
+  "size": 4245827,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030460_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%B8%89%E4%B8%8B%E8%87%B3%E5%8D%B7%E5%9B%9B%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030460"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030461 绣像福寿大红袍（卷四下至卷五上）.djvu",
+  "size": 5228501,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030461_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%9B%9B%E4%B8%8B%E8%87%B3%E5%8D%B7%E4%BA%94%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030461"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030462 绣像福寿大红袍（卷五下）.djvu",
+  "size": 4609374,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030462_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E4%BA%94%E4%B8%8B%EF%BC%89.djvu",
+  "id": "CADAL13030462"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030481 绣像福寿大红袍（卷十至卷十一上）.djvu",
+  "size": 4005358,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030481_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E8%87%B3%E5%8D%B7%E5%8D%81%E4%B8%80%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030481"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030482 绣像福寿大红袍（卷十一下）.djvu",
+  "size": 4637514,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030482_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E4%B8%80%E4%B8%8B%EF%BC%89.djvu",
+  "id": "CADAL13030482"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030483 绣像福寿大红袍（卷十二上）.djvu",
+  "size": 4128082,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030483_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E4%BA%8C%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030483"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030496 绣像福寿大红袍（卷十二下）.djvu",
+  "size": 3933550,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030496_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E4%BA%8C%E4%B8%8B%EF%BC%89.djvu",
+  "id": "CADAL13030496"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030497 绣像福寿大红袍（卷十三上）.djvu",
+  "size": 3715424,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030497_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E4%B8%89%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030497"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030498 绣像福寿大红袍（卷十三下）.djvu",
+  "size": 3449478,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030498_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E4%B8%89%E4%B8%8B%EF%BC%89.djvu",
+  "id": "CADAL13030498"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030499 绣像福寿大红袍（卷十四上）.djvu",
+  "size": 2601166,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030499_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E5%9B%9B%E4%B8%8A%EF%BC%89.djvu",
+  "id": "CADAL13030499"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030500 绣像福寿大红袍（卷十四中）.djvu",
+  "size": 2393450,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030500_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E5%9B%9B%E4%B8%AD%EF%BC%89.djvu",
+  "id": "CADAL13030500"
+ },
+ {
+  "book": "大红袍_福寿全传",
+  "file": "CADAL13030501 绣像福寿大红袍（卷十四下）.djvu",
+  "size": 2381870,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030501_%E7%B9%A1%E5%83%8F%E7%A6%8F%E5%A3%BD%E5%A4%A7%E7%B4%85%E8%A2%8D%EF%BC%88%E5%8D%B7%E5%8D%81%E5%9B%9B%E4%B8%8B%EF%BC%89.djvu",
+  "id": "CADAL13030501"
+ },
+ {
+  "book": "玉夔龙_全传",
+  "file": "CADAL13030647 绣像玉夔龙全传（卷一）.djvu",
+  "size": 10325722,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030647_%E7%B9%A1%E5%83%8F%E7%8E%89%E5%A4%94%E9%BE%8D%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%B8%80%EF%BC%89.djvu",
+  "id": "CADAL13030647"
+ },
+ {
+  "book": "玉夔龙_全传",
+  "file": "CADAL13030648 绣像玉夔龙全传（卷二）.djvu",
+  "size": 8004544,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030648_%E7%B9%A1%E5%83%8F%E7%8E%89%E5%A4%94%E9%BE%8D%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13030648"
+ },
+ {
+  "book": "玉夔龙_全传",
+  "file": "CADAL13030649 绣像玉夔龙全传（卷三）.djvu",
+  "size": 4026994,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030649_%E7%B9%A1%E5%83%8F%E7%8E%89%E5%A4%94%E9%BE%8D%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%B8%89%EF%BC%89.djvu",
+  "id": "CADAL13030649"
+ },
+ {
+  "book": "玉夔龙_全传",
+  "file": "CADAL13030650 绣像玉夔龙全传（卷四）.djvu",
+  "size": 5361282,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030650_%E7%B9%A1%E5%83%8F%E7%8E%89%E5%A4%94%E9%BE%8D%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E5%9B%9B%EF%BC%89.djvu",
+  "id": "CADAL13030650"
+ },
+ {
+  "book": "玉夔龙_全传",
+  "file": "CADAL13030651 绣像玉夔龙全传（卷四）.djvu",
+  "size": 8061292,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030651_%E7%B9%A1%E5%83%8F%E7%8E%89%E5%A4%94%E9%BE%8D%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E5%9B%9B%EF%BC%89.djvu",
+  "id": "CADAL13030651"
+ },
+ {
+  "book": "玉夔龙_全传",
+  "file": "CADAL13030652 绣像玉夔龙全传（卷六）.djvu",
+  "size": 8840382,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030652_%E7%B9%A1%E5%83%8F%E7%8E%89%E5%A4%94%E9%BE%8D%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E5%85%AD%EF%BC%89.djvu",
+  "id": "CADAL13030652"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030422 绣像落金扇全传（卷一）.djvu",
+  "size": 5768146,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030422_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%B8%80%EF%BC%89.djvu",
+  "id": "CADAL13030422"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030423 绣像落金扇全传（卷二）.djvu",
+  "size": 4932594,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030423_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13030423"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030424 绣像落金扇全传（卷三）.djvu",
+  "size": 5111662,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030424_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%B8%89%EF%BC%89.djvu",
+  "id": "CADAL13030424"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030425 绣像落金扇全传（卷四）.djvu",
+  "size": 5193256,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030425_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E5%9B%9B%EF%BC%89.djvu",
+  "id": "CADAL13030425"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030426 绣像落金扇全传（卷五）.djvu",
+  "size": 5162528,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030426_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%BA%94%EF%BC%89.djvu",
+  "id": "CADAL13030426"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030427 绣像落金扇全传（卷六）.djvu",
+  "size": 5507014,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030427_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E5%85%AD%EF%BC%89.djvu",
+  "id": "CADAL13030427"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030428 绣像落金扇全传（卷七）.djvu",
+  "size": 5016122,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030428_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13030428"
+ },
+ {
+  "book": "落金扇",
+  "file": "CADAL13030429 绣像落金扇全传（卷八）.djvu",
+  "size": 7889466,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13030429_%E7%B9%A1%E5%83%8F%E8%90%BD%E9%87%91%E6%89%87%E5%85%A8%E5%82%B3%EF%BC%88%E5%8D%B7%E5%85%AB%EF%BC%89.djvu",
+  "id": "CADAL13030429"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL07015355 凤凰山 （上册） （第二版）.djvu",
+  "size": 42538398,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL07015355_%E9%B3%B3%E5%87%B0%E5%B1%B1_%EF%BC%88%E4%B8%8A%E5%86%8A%EF%BC%89_%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%89.djvu",
+  "id": "CADAL07015355"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL07017179 凤凰山 （下册） （第二版）.djvu",
+  "size": 35241194,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL07017179_%E9%B3%B3%E5%87%B0%E5%B1%B1_%EF%BC%88%E4%B8%8B%E5%86%8A%EF%BC%89_%EF%BC%88%E7%AC%AC%E4%BA%8C%E7%89%88%EF%BC%89.djvu",
+  "id": "CADAL07017179"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031049 凤凰山（卷三十八至卷四十一）.djvu",
+  "size": 10549166,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031049_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%B8%89%E5%8D%81%E5%85%AB%E8%87%B3%E5%8D%B7%E5%9B%9B%E5%8D%81%E4%B8%80%EF%BC%89.djvu",
+  "id": "CADAL13031049"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031050 凤凰山（卷四十二至四十五）.djvu",
+  "size": 9394604,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031050_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%9B%9B%E5%8D%81%E4%BA%8C%E8%87%B3%E5%9B%9B%E5%8D%81%E4%BA%94%EF%BC%89.djvu",
+  "id": "CADAL13031050"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031051 凤凰山（卷四十六至卷四十八）.djvu",
+  "size": 7200616,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031051_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AD%E8%87%B3%E5%8D%B7%E5%9B%9B%E5%8D%81%E5%85%AB%EF%BC%89.djvu",
+  "id": "CADAL13031051"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031052 凤凰山（卷四十九至卷五十一）.djvu",
+  "size": 7040736,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031052_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%9B%9B%E5%8D%81%E4%B9%9D%E8%87%B3%E5%8D%B7%E4%BA%94%E5%8D%81%E4%B8%80%EF%BC%89.djvu",
+  "id": "CADAL13031052"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031053 凤凰山（卷五十二至卷五十四）.djvu",
+  "size": 7014914,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031053_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%94%E5%8D%81%E4%BA%8C%E8%87%B3%E5%8D%B7%E4%BA%94%E5%8D%81%E5%9B%9B%EF%BC%89.djvu",
+  "id": "CADAL13031053"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031054 凤凰山（卷五十五至卷五十七）.djvu",
+  "size": 7877218,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031054_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%94%E5%8D%81%E4%BA%94%E8%87%B3%E5%8D%B7%E4%BA%94%E5%8D%81%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13031054"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031055 凤凰山（卷二十一至卷二十三）.djvu",
+  "size": 5846726,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031055_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%80%E8%87%B3%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B8%89%EF%BC%89.djvu",
+  "id": "CADAL13031055"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031056 凤凰山（卷二十四至卷二十五）.djvu",
+  "size": 4800336,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031056_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%8C%E5%8D%81%E5%9B%9B%E8%87%B3%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%BA%94%EF%BC%89.djvu",
+  "id": "CADAL13031056"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031057 凤凰山（卷二十六至卷二十九）.djvu",
+  "size": 9204822,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031057_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%8C%E5%8D%81%E5%85%AD%E8%87%B3%E5%8D%B7%E4%BA%8C%E5%8D%81%E4%B9%9D%EF%BC%89.djvu",
+  "id": "CADAL13031057"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031058 凤凰山（卷三十至卷三十二）.djvu",
+  "size": 6860432,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031058_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%B8%89%E5%8D%81%E8%87%B3%E5%8D%B7%E4%B8%89%E5%8D%81%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13031058"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031059 凤凰山（卷三十三至卷三十五）.djvu",
+  "size": 7104592,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031059_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%B8%89%E5%8D%81%E4%B8%89%E8%87%B3%E5%8D%B7%E4%B8%89%E5%8D%81%E4%BA%94%EF%BC%89.djvu",
+  "id": "CADAL13031059"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031060 凤凰山（卷三十六至卷三十七）.djvu",
+  "size": 5126140,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031060_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%B8%89%E5%8D%81%E5%85%AD%E8%87%B3%E5%8D%B7%E4%B8%89%E5%8D%81%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13031060"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031067 凤凰山（卷 一至卷四）.djvu",
+  "size": 10960090,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031067_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7_%E4%B8%80%E8%87%B3%E5%8D%B7%E5%9B%9B%EF%BC%89.djvu",
+  "id": "CADAL13031067"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031068 凤凰山（卷五至卷七）.djvu",
+  "size": 8418504,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031068_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%94%E8%87%B3%E5%8D%B7%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13031068"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031069 凤凰山（卷八至卷十）.djvu",
+  "size": 7576216,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031069_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%85%AB%E8%87%B3%E5%8D%B7%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13031069"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031070 凤凰山 （卷十一至卷十三）.djvu",
+  "size": 7267352,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031070_%E9%B3%B3%E5%87%B0%E5%B1%B1_%EF%BC%88%E5%8D%B7%E5%8D%81%E4%B8%80%E8%87%B3%E5%8D%B7%E5%8D%81%E4%B8%89%EF%BC%89.djvu",
+  "id": "CADAL13031070"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031071 凤凰山（卷十四至卷十七）.djvu",
+  "size": 8864292,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031071_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%8D%81%E5%9B%9B%E8%87%B3%E5%8D%B7%E5%8D%81%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13031071"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031072 凤凰山（卷十八至卷二十）.djvu",
+  "size": 6853730,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031072_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%8D%81%E5%85%AB%E8%87%B3%E5%8D%B7%E4%BA%8C%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13031072"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031075 凤凰山（卷五十八至卷六十）.djvu",
+  "size": 7502498,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031075_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%BA%94%E5%8D%81%E5%85%AB%E8%87%B3%E5%8D%B7%E5%85%AD%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13031075"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031076 凤凰山（卷六十一至卷六十二）.djvu",
+  "size": 4946346,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031076_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%85%AD%E5%8D%81%E4%B8%80%E8%87%B3%E5%8D%B7%E5%85%AD%E5%8D%81%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13031076"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031077 凤凰山（卷六十三至卷六十五）.djvu",
+  "size": 8066782,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031077_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%85%AD%E5%8D%81%E4%B8%89%E8%87%B3%E5%8D%B7%E5%85%AD%E5%8D%81%E4%BA%94%EF%BC%89.djvu",
+  "id": "CADAL13031077"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031078 凤凰山（卷六十六至卷六十七）.djvu",
+  "size": 4721122,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031078_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%85%AD%E5%8D%81%E5%85%AD%E8%87%B3%E5%8D%B7%E5%85%AD%E5%8D%81%E4%B8%83%EF%BC%89.djvu",
+  "id": "CADAL13031078"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031079 凤凰山（卷六十八至七十）.djvu",
+  "size": 6993008,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031079_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E5%85%AD%E5%8D%81%E5%85%AB%E8%87%B3%E4%B8%83%E5%8D%81%EF%BC%89.djvu",
+  "id": "CADAL13031079"
+ },
+ {
+  "book": "凤凰山",
+  "file": "CADAL13031080 凤凰山（卷七十一至卷七十二）.djvu",
+  "size": 5713430,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ACADAL13031080_%E9%B3%B3%E5%87%B0%E5%B1%B1%EF%BC%88%E5%8D%B7%E4%B8%83%E5%8D%81%E4%B8%80%E8%87%B3%E5%8D%B7%E4%B8%83%E5%8D%81%E4%BA%8C%EF%BC%89.djvu",
+  "id": "CADAL13031080"
+ },
+ {
+  "book": "凤凰山",
+  "file": "SSID-11387897 凤凰山 上 第2版.pdf",
+  "size": 45856720,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASSID-11387897_%E9%B3%B3%E5%87%B0%E5%B1%B1_%E4%B8%8A_%E7%AC%AC2%E7%89%88.pdf",
+  "id": "SSID-11387897"
+ },
+ {
+  "book": "凤凰山",
+  "file": "SSID-11387898 凤凰山 下 第2版.pdf",
+  "size": 40832908,
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File%3ASSID-11387898_%E9%B3%B3%E5%87%B0%E5%B1%B1_%E4%B8%8B_%E7%AC%AC2%E7%89%88.pdf",
+  "id": "SSID-11387898"
+ }
+]

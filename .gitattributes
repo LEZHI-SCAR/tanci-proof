@@ -1,0 +1,12 @@
+# 二进制文件禁止换行符转换，确保扫描件字节原样保存
+*.djvu binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.zip  binary
+*.pt   binary
+*.onnx binary
+*.pkl  binary
+*.npz  binary

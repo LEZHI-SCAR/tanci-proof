@@ -38,6 +38,7 @@
 用法（环境 A）：
   D:/Python/Python314/python.exe lhm_split_rescue.py --first-conf 0.30
 """
+import config_paths as _cfg
 import argparse
 import collections
 import json
@@ -49,13 +50,13 @@ import time
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_dp import load_rows
 from lhm_align_line import load_v98_verses
 from lhm_split_longrows import (SEG_MIN, SEG_MAX, MIN_SEG_CONF, MIN_TAIL,
                                 MAX_SEG, MIN_GAIN, lcs_bits)
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 WORK = os.path.join(BASE, "work")
 ALIGN_DIR = os.path.join(WORK, "lhm_align_page")
 HAN = re.compile(r"[\u4e00-\u9fff]")

@@ -17,9 +17,11 @@
 
 回号误识修正：'第X间/同/闻' -> 回；'第四中间' -> 四十。
 """
+import os
+import config_paths as _cfg
 import os, re, json, glob, collections
 
-WORK = r"D:\Program Files\WorkBuddy\bshtmp\books\tianyuhua_pai"
+WORK = os.path.join(_cfg.BASE, r"books\tianyuhua_pai")
 OCR = os.path.join(WORK, "ocr")
 CN = "0-9一二三四五六七八九十百零两"
 RE_HUI = re.compile(r"^第([%s]{1,5})(回|间|同|闻|囘|囬|中间|中同)$" % CN)

@@ -31,13 +31,15 @@ pdata/train.npz: x=token id 流（纯字符，0=换行）, y=标点标签
     一个汉字的所有 subword 中，只有**第一个**承载该字的标签，
     其余置为 -100（不参与 loss）。
 """
+import os
+import config_paths as _cfg
 import os, sys, json, time, argparse, math
 import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 from train_punct_nn3 import load, make_windows
 import train_punct_nn3

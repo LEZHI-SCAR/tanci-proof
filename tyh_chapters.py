@@ -15,9 +15,11 @@
     from tyh_chapters import extract
     chs = extract()          # -> {"chapters":[{n,title,page,page_end,lianju:[...]}, ...], ...}
 """
+import os
+import config_paths as _cfg
 import os, re, json, glob, collections
 
-WORK = r"D:\Program Files\WorkBuddy\bshtmp\books\tianyuhua_pai"
+WORK = os.path.join(_cfg.BASE, r"books\tianyuhua_pai")
 OCR = os.path.join(WORK, "ocr")
 OUT = os.path.join(WORK, "work", "chapters.json")
 

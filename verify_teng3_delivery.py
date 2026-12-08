@@ -20,6 +20,7 @@
     python verify_teng3_delivery.py --file "D:/文稿夹/.../榴花梦-機械校對版-v3.txt"
 退出码 0 = 全过；非 0 = 有硬伤。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -28,7 +29,7 @@ import time
 import argparse
 import collections
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 BASE3 = os.path.join(BASE, "work", "lhm_teng_base3.json")
 OUT = os.path.join(BASE, "logs", "teng3_delivery_verify.json")
 

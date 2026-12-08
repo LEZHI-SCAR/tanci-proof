@@ -21,10 +21,12 @@
 
 输出 logs/lhm_volcheck.json + 控制台摘要
 """
+import os
+import config_paths as _cfg
 import os, re, sys, json, argparse
 
 sys.stdout.reconfigure(encoding="utf-8")
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import numpy as np

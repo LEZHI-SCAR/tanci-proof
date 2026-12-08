@@ -15,6 +15,7 @@
       --dual work/tyh_dual_byhui.txt \\
       --out "D:/Program Files/WorkBuddy/bshtmp/work/天雨花-機械校對版·換源候選.txt"
 """
+import config_paths as _cfg
 import argparse
 import collections
 import json
@@ -23,7 +24,7 @@ import re
 import shutil
 import sys
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 WORK = os.path.join(BASE, "work")
 V2 = os.path.join(BASE, "books", "tianyuhua_pai", "work", "book_base.json")
 V4 = os.path.join(WORK, "tyh_pai_base_v4.json")
@@ -127,7 +128,7 @@ def main():
                               "天雨花-校記（雙源對校）.txt")
         shutil.copyfile(a.yiwen, yw_out)
 
-    old = r"D:\文稿夹\新书\天雨花-機械校對版.txt"
+    old = os.path.join(_cfg.NEWBOOK, r"天雨花-機械校對版.txt")
     rep = {"out": a.out, "yiwen": yw_out, "n_lines": len(lines), "n_han": n_han, "n_punct": n_punct,
            "punct_dist": {k: "%d(%.2f%%)" % (v, 100.0 * v / max(1, n_punct))
                           for k, v in pc.most_common()},

@@ -34,9 +34,11 @@
     TextNormalizer  异体字规范化（Unihan 变体表）
     Pipeline        阶段编排器
 """
+import os
+import config_paths as _cfg
 import os, re, json, glob, subprocess, sys, collections, shutil, time
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 
@@ -60,7 +62,7 @@ class BookSpec(object):
 
     def __init__(self, name, title, out_name, source_dir, source_ext,
                  kind="jie", volumes=None, banxin=None,
-                 output_dir=r"D:\文稿夹\新书", work_root=None,
+                 output_dir=_cfg.NEWBOOK, work_root=None,
                  chapters=None, toc_spans=None):
         self.name = name
         self.title = title

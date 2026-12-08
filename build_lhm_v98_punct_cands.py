@@ -23,6 +23,7 @@
   # 2) 离线扫描（无模型）
   python build_lhm_v98_punct_cands.py --cache-dir work/e60_cache --sweep
 """
+import config_paths as _cfg
 import argparse
 import collections
 import glob
@@ -34,7 +35,7 @@ import time
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import lhm_grid_cands_text as GT

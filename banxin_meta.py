@@ -18,6 +18,8 @@
 本模块只依赖「每页单元序列」这一抽象输入，
 因此可以直接复用到其他 OCR 流程的成品底稿上。
 """
+import os
+import config_paths as _cfg
 import os, re, json, collections
 
 # ---------------------------------------------------------------- 版心识别
@@ -217,7 +219,7 @@ def rebuild_sequence(meta, title_pages=None):
 
 if __name__ == "__main__":
     import sys
-    BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+    BASE = _cfg.BASE
     base = json.load(open(os.path.join(BASE, "work", "book_base.json"), encoding="utf-8"))
     pages = [(p["p"], p["u"]) for p in base["pages"]]
     meta = extract_page_meta(pages)

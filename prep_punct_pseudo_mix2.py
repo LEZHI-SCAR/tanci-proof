@@ -50,6 +50,7 @@ work/pseudo_p8 的 y 里只有高置信标点位置 >=1，其余全是 -100：
     python prep_punct_pseudo_mix2.py --pseudo work/pseudo_p8 --out pdata8 \
         --pseudo-frac 0.30 --total 8000000
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -61,7 +62,7 @@ import collections
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 WINDOW = 512          # 连续窗口长度（块内保持真实语言序列）
 
 

@@ -25,6 +25,7 @@
 只有**决策**不同：位置由边界头 p(bnd) 决定，类型由类型头决定。
 语料扫描、置信度判据、min-gap 抑制全部复用（scan_sources / read_text / to_chars）。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -36,7 +37,7 @@ import collections
 import numpy as np
 import torch
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 

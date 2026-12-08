@@ -30,6 +30,7 @@ score = m / sqrt(lv * lt)
   * 合并列（13 字装 2 句）：m=6 时 0.63 —— 仍可接受；
   * 20 字散文列 vs 7 字韵句：m=5 时 0.42 —— 被压低，避免散文误配韵句。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -40,11 +41,11 @@ import collections
 
 import numpy as np
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 import lhm_align_sent as L
 from lhm_align_line import load_v98_verses
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 BASE_JSON = os.path.join(BASE, "work", "lhm_teng_base.json")
 OUTDIR = os.path.join(BASE, "work", "lhm_page_align")
 

@@ -28,6 +28,7 @@
     python pseudo_label.py --model models/punct_bert_p8.pt \
         --out work/pseudo --conf 0.90 --min-run 2
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -40,14 +41,14 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import train_punct_bert as T
 from bert_fast import CharTokenizer
 from transformers import AutoTokenizer
 
-NEWBOOK = r"D:\文稿夹\新书"
+NEWBOOK = _cfg.NEWBOOK
 
 LABELS = T.LABELS
 NL = T.NL

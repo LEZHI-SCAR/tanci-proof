@@ -134,7 +134,13 @@
 .
 ├── README.md                本文件
 ├── requirements.txt         第三方依赖声明
+├── config_paths.py          ★ 路径配置层——所有脚本的唯一路径真源（clone 后可复现的关键）
 ├── *.py                     98 个核心脚本（核心最终产物，见下）
+├── submission/              ★ 自包含算法演示包——复制走即可运行，不需 clone 本仓库
+│   ├── demo.py                 一键演示（LCS / 列序 / 级联校验）
+│   ├── lhm_sim2.py / ocr_reorder.py / couplet_source_check.py
+│   ├── sample_source.txt       合成样例
+│   └── README.md
 ├── docs/                    7 篇手册与设计文档
 │   ├── 榴花梦校订工程-交接手册.md        ← 工程主线（自包含）
 │   ├── 明清刻本智能校对系统-产品说明.md   ← 对外方法与评测
@@ -158,6 +164,35 @@
 
 > 另有 652 个 `probe_*` / `diag_*` / `test_*` / 迭代版脚本**保留在本机但不入库**——
 > 它们是过程性探针与一次性实验，不是最终产物（本地一份没删，git 历史 `e5ac833` 中可随时取回）。
+
+### 六·一、复现指南：本机可用 → 别机可复现
+
+根目录的 98 个脚本**已全部去掉硬编码的本机路径**（原 84 个脚本里的 `D:\...`），
+统一走 `config_paths.py`。因此 clone 到任意机器后，脚本会自动适应新位置。
+
+```bash
+# 1) 装依赖
+pip install -r requirements.txt
+
+# 2) 配置数据根（扫描件/OCR原文/成品不入库，见 §七）
+#    别机把数据放到任意目录后，设环境变量即可，无需改任何脚本：
+export TANCI_DATA="/path/to/your/books"      # Windows: set TANCI_DATA=...
+# 仓库根一般不设——脚本用 __file__ 自动定位；确需迁移才设 TANCI_BASE
+
+# 3) 验证路径解析（不访问数据，纯打印）
+python config_paths.py
+
+# 4) 全量流水线 / 质检按各脚本 main() 的 argparse 运行
+```
+
+**想在别的机器上看算法跑通、又不想准备 15.9 GB 数据？** 用自包含演示包：
+
+```bash
+cd submission && python demo.py       # ⇒ ALL DEMOS PASSED
+```
+
+`submission/` 复制走即可，**不依赖本仓库**——它是根目录算法的独立切片，
+三个演示（位并行 LCS / OCR 列序纠正 / 源文级联校验）均带断言，可验证、可交作业。
 
 ---
 

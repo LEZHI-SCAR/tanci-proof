@@ -38,9 +38,11 @@
 但用的是**硬编码交替**，与《再生缘》实测 94% 一致。
 本模块把判据换成「韵部匹配」，更可靠。
 """
+import os
+import config_paths as _cfg
 import os, sys, json, re, collections
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 
 VERSE = 7
 RHYME_FILE = os.path.join(BASE, "rhyme_table.json")

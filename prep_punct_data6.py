@@ -49,6 +49,7 @@
 ----
     python prep_punct_data6.py --out pdata6 --total 8000000
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -77,8 +78,8 @@ def _cn2int(s):
         v = v * 10 + D.get(c, 0)
     return v
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-SRC = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+SRC = _cfg.NEWBOOK
 
 LABELS = ["NONE", "，", "。", "？", "！"]
 L2I = {l: i for i, l in enumerate(LABELS)}

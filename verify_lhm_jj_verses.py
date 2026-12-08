@@ -13,6 +13,7 @@
 用法：D:/Python/Python314/python.exe verify_lhm_jj_verses.py [--out work/lhm_jj_verses]
 """
 
+import config_paths as _cfg
 import os
 import re
 import json
@@ -21,8 +22,8 @@ import random
 import argparse
 from collections import Counter, defaultdict
 
-SRC_DIR = "D:/文稿夹/新书/榴花梦晋江版"
-OUT_DIR = "D:/Program Files/WorkBuddy/bshtmp/work/lhm_jj_verses"
+SRC_DIR = os.path.join(_cfg.NEWBOOK, r"榴花梦晋江版")
+OUT_DIR = os.path.join(_cfg.BASE, r"work/lhm_jj_verses")
 
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 PUNS = "，。？！；：、…—"

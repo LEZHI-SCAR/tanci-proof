@@ -17,6 +17,7 @@
   * 《天雨花》     ``qc_tyh_product.py``      （回目/书口/碎句/长句/密度/字数）
   * 《玉釧緣》《再造天》无独立质检脚本 ⇒ 本脚本**现算**密度与分段指标
 """
+import config_paths as _cfg
 import argparse
 import collections
 import json
@@ -25,8 +26,8 @@ import re
 import subprocess
 import sys
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-DEL = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+DEL = _cfg.NEWBOOK
 HAN = re.compile(r"[\u4e00-\u9fff]")
 PUNCT = "，。？！；：、"
 
@@ -93,7 +94,7 @@ def text_metrics(path):
     }
 
 
-PY_EXE = r"D://Python//Python314//python.exe"
+PY_EXE = _cfg.PY_EXE
 
 
 def run_cmd(cmd):

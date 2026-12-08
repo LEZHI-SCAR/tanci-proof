@@ -27,6 +27,7 @@ v7 的方案：**不再按页切分，全书行序列作为一条整体做对角
 
 输出：work/lhm_align_page/line_map7.npz
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -38,10 +39,10 @@ import collections
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_page")
 T2S = opencc.OpenCC("t2s")
 HAN = re.compile(r"[\u3400-\u9fff]")

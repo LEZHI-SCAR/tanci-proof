@@ -91,14 +91,15 @@ v2 改用**独立于模型的观测**（正文 789,057 字 / 7,121 个韵文 run
 【解释器】D:/Python/Python314/python.exe （纯标准库 + opencc）
 """
 
+import config_paths as _cfg
 import os
 import re
 import json
 import argparse
 from collections import Counter, defaultdict
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-SRC = r"D:\文稿夹\新书\再生缘-陈端生.txt"
+BASE = _cfg.BASE
+SRC = os.path.join(_cfg.NEWBOOK, r"再生缘-陈端生.txt")
 OUT_DIR = os.path.join(BASE, "work", "zy_trad_verses")
 
 try:

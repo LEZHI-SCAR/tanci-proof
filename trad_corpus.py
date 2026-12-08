@@ -25,14 +25,16 @@
     work/trad_corpus/simp2trad/  简体语料的繁体镜像
     work/trad_manifest.json      采集清单与统计
 """
+import os
+import config_paths as _cfg
 import os, sys, re, json, glob, hashlib, shutil, collections
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import trad_scan
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUT = os.path.join(BASE, "work", "trad_corpus")
-NEWBOOK = r"D:\文稿夹\新书"
+NEWBOOK = _cfg.NEWBOOK
 EPUB_TXT = os.path.join(BASE, "work", "epub_txt")
 
 MIN_LEN = 5000          # 小于此长度不收

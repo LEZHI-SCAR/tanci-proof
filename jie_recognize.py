@@ -18,11 +18,13 @@
 
 本模块的输出是「逐字候选 + 置信度」，供上层做字形投票与对齐。
 """
+import os
+import config_paths as _cfg
 import os, sys, json
 import numpy as np
 import cv2
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 INK = 150

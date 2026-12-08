@@ -30,6 +30,7 @@ DP 模型
 输出：work/lhm_align_page/line_map8.npz
   row2v / v2row / vconf / rowmeta（rowmeta = [页号, 行号]，供成品脚本精确回查）
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -41,11 +42,11 @@ import collections
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 from lhm_align_row7 import build_codes, sim_block, T2S, HAN
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_page")
 NEG = -1e18
 

@@ -31,6 +31,7 @@
 这是版本学事实，须记入校记；对齐时按**内容顺序**处理，
 并把两册的行块对调，以恢复全局单调。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -40,7 +41,7 @@ import argparse
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_page")
 
 

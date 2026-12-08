@@ -36,6 +36,7 @@ v11 的先验：1998 侧**卷结构** + **实测锚点**双保险
 
 输出：work/lhm_align_page/line_map11.npz
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -45,14 +46,14 @@ import argparse
 
 import numpy as np
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_dp import load_rows, dp_align
 from lhm_align_line import load_v98_verses
 from lhm_align_row7 import build_codes, sim_block, T2S
 from lhm_sim2 import sim_block_band, sim_block_shift, sim_block_lcs
 from lhm_align_dp9 import mark_mask, RE_VOLMARK
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_page")
 
 

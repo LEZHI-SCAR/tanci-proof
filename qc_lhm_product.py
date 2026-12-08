@@ -12,6 +12,7 @@
 跑法（环境 A）：
   D:/Python/Python314/python.exe qc_lhm_product.py
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -22,8 +23,8 @@ import collections
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-OUTDIR = r"D:\文稿夹\新书\榴花梦-李桂玉"
+BASE = _cfg.BASE
+OUTDIR = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉")
 HAN = re.compile(r"[\u3400-\u9fff]")
 PUNCT = "，。？！；：、…—「」『』《》〈〉（）"
 RE_VOLMARK = re.compile(r"^第[0-9０-９零〇○一二三四五六七八九十百千万萬廿卅兩两"

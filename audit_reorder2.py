@@ -21,6 +21,7 @@ audit_reorder.py 用**全局 argmax** 找最佳匹配：讹字多的块会被误
   距离中位  相邻匹配块的 V 下标距离中位数（正确时应为 1~2）
   乱序率   距离 > 4 或 < 0 的块占比
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -31,12 +32,12 @@ import json
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 
 HAN = re.compile(r"[\u3400-\u9fff]")
-NEW_DIR = r"D:\文稿夹\新书\榴花梦-李桂玉\誊印全本_正序"
-OLD_DIR = r"D:\文稿夹\新书\榴花梦-李桂玉\誊印全本"
+NEW_DIR = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉\誊印全本_正序")
+OLD_DIR = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉\誊印全本")
 T2S = opencc.OpenCC("t2s")
 PAGE_RE = re.compile(r"^=+\s*第\s*(\d+)\s*页\s*=+\s*$")
 WIN_BACK = 40
@@ -210,7 +211,7 @@ def main():
                  float(np.mean([a["local"] for a in arr])),
                  float(np.mean([a["disorder"] for a in arr])),
                  float(np.mean([a["dmed"] for a in arr]))))
-    with open(r"D:\Program Files\WorkBuddy\bshtmp\work\reorder_audit2.json",
+    with open(os.path.join(_cfg.BASE, r"work\reorder_audit2.json"),
               "w", encoding="utf-8") as f:
         json.dump(agg, f, ensure_ascii=False, indent=1)
     print("明细: work/reorder_audit2.json")

@@ -18,6 +18,7 @@
 用法（主环境）：
   python build_d_verdict_merge.py
 """
+import config_paths as _cfg
 import bisect
 import collections
 import csv
@@ -28,7 +29,7 @@ import re
 import sys
 import time
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 HAN = re.compile(r"[\u4e00-\u9fff]")
@@ -36,10 +37,10 @@ OLD_OCR = os.path.join(BASE, "books", "yuchuanyuan", "ocr")
 NEW_OCR = os.path.join(BASE, "books", "yuchuanyuan_ft", "ocr")
 DUAL = os.path.join(BASE, "work", "ycy1987_dual_yiwen_detail.tsv")
 VERD = os.path.join(BASE, "work", "d_model_verdict_final.tsv")
-KAOJI = r"D:\文稿夹\新书\玉钏缘-校記（雙源對校）.txt"
+KAOJI = os.path.join(_cfg.NEWBOOK, r"玉钏缘-校記（雙源對校）.txt")
 OUT_TSV = os.path.join(BASE, "work", "d_verdict_2kbpos.tsv")
 OUT_MERGED = os.path.join(BASE, "work", "d_verdict_in_kaoji.tsv")
-OUT_TXT = r"D:\文稿夹\新书\玉钏缘-校記（雙源對校）·附模型裁决.txt"
+OUT_TXT = os.path.join(_cfg.NEWBOOK, r"玉钏缘-校記（雙源對校）·附模型裁决.txt")
 
 
 def stream(files):
@@ -96,7 +97,7 @@ def lis_chain(pairs):
     return res[::-1]
 
 
-KAOJI_KB = r"D://文稿夹//新书//玉釧緣-機械校對版.txt"
+KAOJI_KB = os.path.join(_cfg.NEWBOOK, r"玉釧緣-機械校對版.txt")
 
 
 def build_np_map():

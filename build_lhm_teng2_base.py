@@ -8,6 +8,7 @@
 用法：
     python build_lhm_teng2_base.py
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -16,8 +17,8 @@ import time
 import glob
 import collections
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-NEWBOOK = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+NEWBOOK = _cfg.NEWBOOK
 TENG_DIR = os.path.join(NEWBOOK, "榴花梦-李桂玉", "誊印全本_正序")
 BASE_JSON = os.path.join(BASE, "work", "lhm_teng_base2.json")
 REPORT = os.path.join(BASE, "logs", "build_lhm_teng2_report.json")

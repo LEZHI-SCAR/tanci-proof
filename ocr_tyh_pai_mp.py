@@ -8,6 +8,8 @@
 用法：
     python ocr_tyh_pai_mp.py --workers 6 --start 1 --end 978
 """
+import os
+import config_paths as _cfg
 import os, sys, json, time, argparse
 import multiprocessing as mp
 
@@ -15,7 +17,7 @@ import numpy as np
 import cv2
 from PIL import Image
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import book_registry as REG

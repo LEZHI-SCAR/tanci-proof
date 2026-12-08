@@ -23,6 +23,7 @@
     probs = char_probs_batched(model, tokenizer, chars, max_len=256,
                                 stride=224, batch=16)
 """
+import config_paths as _cfg
 import os
 import sys
 
@@ -30,7 +31,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 from train_punct_bert import encode_batch, NL
 

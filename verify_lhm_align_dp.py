@@ -9,6 +9,7 @@
      （真值来自「行 ↔ 韵句 1:1」的人工推导，见交接手册 §3.10，与本对齐器无关）
   ⑤ 串列统计：多少行是「一行挤两个韵句」
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -19,11 +20,11 @@ import collections
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 from lhm_align_dp import load_rows
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_page")
 HAN = re.compile(r"[\u3400-\u9fff]")
 _t2s = opencc.OpenCC("t2s")

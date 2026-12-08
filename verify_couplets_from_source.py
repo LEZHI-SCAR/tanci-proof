@@ -21,12 +21,13 @@
 
 【解释器】D:/Python/Python314/python.exe
 """
+import config_paths as _cfg
 import os
 import re
 import json
 from collections import Counter, defaultdict
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 HAN = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 END = set("。？！")
 MID = set("，；")
@@ -34,7 +35,7 @@ PUNS = "，。？！；：、…—"
 PUN_CLASS = "[" + re.escape(PUNS) + "]"
 
 BSH_SRC = os.path.join(BASE, "work", "docx", "笔生花_精校本_第七回.txt")
-ZY_SRC = r"D:\文稿夹\新书\再生缘-陈端生.txt"
+ZY_SRC = os.path.join(_cfg.NEWBOOK, r"再生缘-陈端生.txt")
 
 
 def normalize_punct(s):

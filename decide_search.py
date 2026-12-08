@@ -23,6 +23,7 @@ gold 句界处 p(bnd)=0.95，非句界处 p(bnd)=0.06。
   R4  类型头 + NONE 先验重加权（等价于校准后的 argmax）
   R5  R2 的分数 + 动态规划的 7 字韵律约束（可选）
 """
+import config_paths as _cfg
 import os
 import sys
 import json
@@ -32,7 +33,7 @@ import itertools
 import numpy as np
 import torch
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 LABELS = ["NONE", "，", "。", "？", "！"]
 
 

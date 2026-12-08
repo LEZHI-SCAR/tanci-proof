@@ -22,8 +22,10 @@
      代价：与 OCR 原值不同 +1；破坏递增 +50；不连续 +3；连续 -1
   4. 输出纠正后的回目序列
 """
+import os
+import config_paths as _cfg
 import os, sys, re, json, collections
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 import huifix
 
 RE_HUI = re.compile(r"^第([0-9一二三四五六七八九十百零两]+)回")
@@ -207,7 +209,7 @@ def solve_mono(hits, base_val=1):
 
 
 def main():
-    base = json.load(open(r"D:\Program Files\WorkBuddy\bshtmp\work\book_base.json",
+    base = json.load(open(os.path.join(_cfg.BASE, r"work\book_base.json"),
                           encoding="utf-8"))
     pages = [(p["p"], p["u"]) for p in base["pages"]]
     # 正文回目：排除目录页（目录页单独处理）

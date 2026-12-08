@@ -12,6 +12,7 @@ decide_search.py 每次都要重跑 BERT 前向（10 分钟）。
 每条规则在每个评测集上的 F1 / P / R / 类型 / 均句，
 以及一条**跨评测集稳健**的推荐规则。
 """
+import config_paths as _cfg
 import os
 import sys
 import json
@@ -21,7 +22,7 @@ import collections
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 LABELS = ["NONE", "，", "。", "？", "！"]
 CACHE = os.path.join(BASE, "work", "probs_cache")
 

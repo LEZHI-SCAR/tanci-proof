@@ -15,6 +15,7 @@
 
 输出：work/lhm_align_page/vol_anchor.json
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -26,11 +27,11 @@ import collections
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 from lhm_align_row7 import build_codes, sim_block, diag_vote, T2S, HAN
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUT = os.path.join(BASE, "work", "lhm_align_page", "vol_anchor.json")
 
 

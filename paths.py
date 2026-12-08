@@ -31,10 +31,11 @@
     TXT  = paths.find("繡像筆生花-機械校對版.txt")
     OUT  = paths.out("繡像筆生花-機械校對版.txt")   # 输出到该书所在目录
 """
+import config_paths as _cfg
 import os
 import glob
 
-NEWBOOK = r"D:\文稿夹\新书"
+NEWBOOK = _cfg.NEWBOOK
 
 # 书名 -> 子目录名（用于按书定位目录；空表示该书文件放在根目录）
 BOOK_DIR_HINTS = {

@@ -31,6 +31,7 @@
   【附】串列拆分记录
 另存：`榴花梦-全量差異表.tsv`（机器可读，逐条全量差异，简体口径）
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -42,12 +43,12 @@ import collections
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 from lhm_align_dp import load_rows
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-NEWBOOK = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+NEWBOOK = _cfg.NEWBOOK
 OUTDIR = os.path.join(NEWBOOK, "榴花梦-李桂玉")
 ALIGN_DIR = os.path.join(BASE, "work", "lhm_align_page")
 HAN = re.compile(r"[\u3400-\u9fff]")

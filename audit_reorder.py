@@ -14,6 +14,7 @@
   单调率 = (匹配下标严格递增的相邻对) / (有效相邻对)
   若 新序 单调率 >> 旧序 单调率 => 验收通过
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -24,12 +25,12 @@ import json
 import numpy as np
 import opencc
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_line import load_v98_verses
 
 HAN = re.compile(r"[\u3400-\u9fff]")
-NEW_DIR = r"D:\文稿夹\新书\榴花梦-李桂玉\誊印全本_正序"
-OLD_DIR = r"D:\文稿夹\新书\榴花梦-李桂玉\誊印全本"
+NEW_DIR = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉\誊印全本_正序")
+OLD_DIR = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉\誊印全本")
 T2S = opencc.OpenCC("t2s")
 PAGE_RE = re.compile(r"^=+\s*第\s*(\d+)\s*页\s*=+\s*$")
 CHUNK = 60000          # 分块大小，控制内存
@@ -202,7 +203,7 @@ def main():
         print("  %-4s 样本 %-3d  命中率 %.4f  相邻单调率 %.4f  LIS占比 %.4f  平均相邻对 %.1f"
               % (tag, n, hit, mono, lr, pm))
 
-    with open(r"D:\Program Files\WorkBuddy\bshtmp\work\reorder_audit.json",
+    with open(os.path.join(_cfg.BASE, r"work\reorder_audit.json"),
               "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, indent=1)
     print("明细已存 work/reorder_audit.json")

@@ -33,6 +33,7 @@ v3 的对策
       v2col : int32[n_verses] 每个 1998 韵句对应的誊印列序号（-1 = 缺）
       vvol  : int32[n_verses] 每个韵句所属卷
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -43,10 +44,10 @@ import collections
 
 import numpy as np
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 import lhm_align_sent as L
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_line")
 HAN = re.compile(r"[一-鿿]")
 PUNCT = "，。？！：；、"

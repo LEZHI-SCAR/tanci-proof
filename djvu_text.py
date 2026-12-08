@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
+import os
+import config_paths as _cfg
 import sys, re, subprocess
 
-DJVUSED = r"D:/msys64/ucrt64/bin/djvused.exe"
+DJVUSED = _cfg.DJVUSED
 OCT = set("01234567")
 
 def extract_text(djvu_path):

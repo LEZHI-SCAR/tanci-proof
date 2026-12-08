@@ -13,6 +13,7 @@
   故卷号由「整理本侧位置」反查：先用对齐把 rec_pos 映射到整理本侧位置，
   再查 juan。映射缺失者归卷 0。
 """
+import config_paths as _cfg
 import argparse
 import bisect
 import csv
@@ -24,7 +25,7 @@ from collections import Counter, OrderedDict
 
 import opencc
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 import build_ft_dataset as BFD  # noqa: E402
 

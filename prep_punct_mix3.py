@@ -29,6 +29,7 @@
 ----
     python prep_punct_punct_mix3.py --out pdata9 --total 9000000
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -40,7 +41,7 @@ import collections
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 WINDOW = 512
 
 

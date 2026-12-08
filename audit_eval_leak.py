@@ -19,6 +19,7 @@
 而训练源含全部 360 卷，那么它就是**同卷泄漏**（同书同卷），
 绝对值不可信，只能做模型间相对比较。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -29,7 +30,7 @@ import collections
 import numpy as np
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-NEWBOOK = r"D:\文稿夹\新书"
+NEWBOOK = _cfg.NEWBOOK
 HAN = re.compile(r"[一-鿿]")
 RE_JUAN = re.compile(r"^\s*第([一二三四五六七八九十百零]+)卷\s*$")
 

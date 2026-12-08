@@ -60,6 +60,7 @@ cand_emb 把「此位置是否为格律候选」直接注入 hidden state，
   torch 在 C:/Users/27968/.workbuddy/binaries/python/envs/default/Scripts/python.exe
   （D:/Python/Python314/python.exe 无 torch）
 """
+import config_paths as _cfg
 import os
 import sys
 import json
@@ -71,7 +72,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 LABELS = ["NONE", "，", "。", "？", "！"]

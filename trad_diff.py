@@ -20,12 +20,14 @@
   2. 与原生繁体版逐位置对齐（用 difflib.SequenceMatcher）
   3. 统计替换对中「转换器选错」的比例，并列出高频分歧字
 """
+import os
+import config_paths as _cfg
 import os, sys, re, glob, difflib, collections
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import opencc
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 EPUB_TXT = os.path.join(BASE, "work", "epub_txt")
 RE_HAN = re.compile(r"[㐀-䶿一-鿿豈-﫿]")
 
@@ -90,7 +92,7 @@ def main():
             pairs.append((simp, trad))
     # 红楼梦影 vs 红楼梦（简体 EPUB）
     hlm = os.path.join(EPUB_TXT, "红楼梦.txt")
-    hong = r"D:\文稿夹\新书\红楼梦影\02_读点古籍版\全本.txt"
+    hong = os.path.join(_cfg.NEWBOOK, r"红楼梦影\02_读点古籍版\全本.txt")
     if os.path.exists(hlm) and os.path.exists(hong):
         pairs.append((hlm, hong))
 

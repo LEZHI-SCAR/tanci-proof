@@ -19,6 +19,7 @@ v5 的关键认识（全部来自实测）：
 
 本脚本输出每卷正文（已剔书眉、页码、Anna's Archive 元数据）。
 """
+import config_paths as _cfg
 import os
 import re
 import glob
@@ -26,8 +27,8 @@ import sys
 import json
 import argparse
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-NEWBOOK = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+NEWBOOK = _cfg.NEWBOOK
 
 RE_JUAN = re.compile(r"^\s*第([一二三四五六七八九十百零]+)[卷巷]\s*$")
 RE_PAGE = re.compile(r"=+\s*第\s*\d+\s*页\s*=+\n?")

@@ -39,6 +39,8 @@
     # table: {回号(int): {"lian": [上联, 下联], "vol":..., "page":...,
     #                      "raw": OCR回号原文, "verified": bool}}
 """
+import os
+import config_paths as _cfg
 import os, re, json, glob, collections
 
 CN = "0-9一二三四五六七八九十百零两"
@@ -267,9 +269,9 @@ class TocParser(object):
 if __name__ == "__main__":
     import sys
     d = sys.argv[1] if len(sys.argv) > 1 else \
-        r"D:\Program Files\WorkBuddy\bshtmp\books\tianyuhua_pai\ocr"
+        os.path.join(_cfg.BASE, r"books\tianyuhua_pai\ocr")
     out = sys.argv[2] if len(sys.argv) > 2 else \
-        r"D:\Program Files\WorkBuddy\bshtmp\books\tianyuhua_pai\work\toc_table.json"
+        os.path.join(_cfg.BASE, r"books\tianyuhua_pai\work\toc_table.json")
     p = TocParser(d)
     tbl, _ = p.parse(vol_spans={"一": (1, 13), "二": (14, 29),
                                  "三": (30, 45), "四": (46, 60)})

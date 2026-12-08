@@ -27,11 +27,12 @@ lhm_grid_cands.py 是「带标注」路径：段落边界已知（步骤 A/D 标
    取最优。缺字占位符（□/--）占 1 格但不占汉字数，
    故用「汉字数 mod 7」会有漂移 —— 用「占位符修正后的格数」才对。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import lhm_grid_cands as GC

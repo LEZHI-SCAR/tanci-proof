@@ -16,6 +16,8 @@
 
 輸出：D:\\文稿夹\\新书\\繡像筆生花-機械校對版.txt
 """
+import os
+import config_paths as _cfg
 import os, sys, json, re, time, math
 from collections import Counter, defaultdict
 import pagekind
@@ -23,10 +25,10 @@ import huifix
 import punctfeat
 import longsplit
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-OUTDIR = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+OUTDIR = _cfg.NEWBOOK
 OCR_DIR = os.path.join(BASE, "ocr_cht")
-PDF = r"D:\文稿夹\新书\繡像筆生花-邱心如.pdf"
+PDF = os.path.join(_cfg.NEWBOOK, r"繡像筆生花-邱心如.pdf")
 
 HAN_RE = re.compile(r"[\u3400-\u9fff]")
 CONF_SCALE = 2.4

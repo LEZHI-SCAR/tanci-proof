@@ -12,6 +12,8 @@ Per page:
   drop running heads (書眉) & page numbers
 Resume: skip pages already in workdir.
 """
+import os
+import config_paths as _cfg
 import os, sys, re, time, json
 import numpy as np
 from PIL import Image
@@ -19,17 +21,17 @@ import cv2
 import pypdfium2 as pdfium
 from rapidocr_onnxruntime import RapidOCR
 
-PDF  = r"D:\文稿夹\新书\繡像筆生花-邱心如.pdf"
-WORK = r"D:\Program Files\WorkBuddy\bshtmp\pages"
-RAW  = r"D:\Program Files\WorkBuddy\bshtmp\raw"
-LOG  = r"D:\Program Files\WorkBuddy\bshtmp\ocr_log.jsonl"
+PDF  = os.path.join(_cfg.NEWBOOK, r"繡像筆生花-邱心如.pdf")
+WORK = os.path.join(_cfg.BASE, r"pages")
+RAW  = os.path.join(_cfg.BASE, r"raw")
+LOG  = os.path.join(_cfg.BASE, r"ocr_log.jsonl")
 SCALE = float(sys.argv[1]) if len(sys.argv) > 1 else 2.4
 START = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 END   = int(sys.argv[3]) if len(sys.argv) > 3 else 10**9
 
 os.makedirs(WORK, exist_ok=True)
 os.makedirs(RAW, exist_ok=True)
-MDIR = r"D:\Program Files\WorkBuddy\bshtmp\models"
+MDIR = os.path.join(_cfg.BASE, r"models")
 engine = RapidOCR(
     det_model_path=os.path.join(MDIR, "ch_PP-OCRv4_det_infer.onnx"),
     rec_model_path=os.path.join(MDIR, "ch_PP-OCRv4_rec_infer.onnx"),

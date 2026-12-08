@@ -8,10 +8,12 @@
 
 输出：work/trad_corpus/epub/<书名>.txt
 """
+import os
+import config_paths as _cfg
 import os, re, sys, json, zipfile, glob, time
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-NEWBOOK = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+NEWBOOK = _cfg.NEWBOOK
 OUTDIR = os.path.join(BASE, "work", "trad_corpus", "epub")
 
 

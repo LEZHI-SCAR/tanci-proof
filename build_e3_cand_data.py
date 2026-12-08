@@ -44,6 +44,7 @@ v2 的做法：**直接扫描源文行的标点位置**。
   * 5 类之外的标点（：24 、11 ；4 —15）**不建标签**（p10 类型头只有 5 类）
     ⇒ 这 54 处在数据里表现为 NONE。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -51,7 +52,7 @@ import json
 import argparse
 from collections import Counter, defaultdict
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import lhm_grid_cands_text as GT

@@ -37,6 +37,7 @@
     python rebuild_scans.py --verify yuchuanyuan_ft    # 抽样验证已有 PNG
     python rebuild_scans.py --all
 """
+import config_paths as _cfg
 import os
 import sys
 import glob
@@ -44,20 +45,20 @@ import json
 import shutil
 import argparse
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 # 底本本身即 PNG 的书（复制路径，零损失）
 # 源 PNG 与工程 PNG 实测**像素完全一致**（仅字节编码不同）⇒ 可直接复制复原
 # ★ 玉钏缘1987版：PDF 在「玉钏缘 1987版」子目录，不在 YUCHUANYUAN 里
-YUCHUANYUAN87_DIR = r"D://文稿夹//新书//玉钏缘 1987版"
+YUCHUANYUAN87_DIR = os.path.join(_cfg.NEWBOOK, r"玉钏缘 1987版")
 
 PNG_SRC_DIRS = {
-    "yuchuanyuan_ft":  r"D:\文稿夹\新书\玉钏缘",
-    "yuchuanyuan":     r"D:\文稿夹\新书\玉钏缘",
-    "yuchuanyuan1987": r"D:\文稿夹\新书\玉钏缘",
-    "tianyuhua_jie":   r"D:\文稿夹\新书\天雨花-陶贞怀\清同治六年(1867)纬文堂刻本",
-    "zaizaotian_dg":   r"D:\文稿夹\新书\再造天-侯芝\CADAL香叶阁刊本（道光本）",
+    "yuchuanyuan_ft":  os.path.join(_cfg.NEWBOOK, r"玉钏缘"),
+    "yuchuanyuan":     os.path.join(_cfg.NEWBOOK, r"玉钏缘"),
+    "yuchuanyuan1987": os.path.join(_cfg.NEWBOOK, r"玉钏缘"),
+    "tianyuhua_jie":   os.path.join(_cfg.NEWBOOK, r"天雨花-陶贞怀\清同治六年(1867)纬文堂刻本"),
+    "zaizaotian_dg":   os.path.join(_cfg.NEWBOOK, r"再造天-侯芝\CADAL香叶阁刊本（道光本）"),
 }
 
 # ★ 已实测的页号偏移（工程文件名页号 - 源 PNG 序号）

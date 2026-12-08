@@ -41,6 +41,7 @@
 跑法（环境 A）：
   D:/Python/Python314/python.exe lhm_split_longrows.py
 """
+import config_paths as _cfg
 import os
 import sys
 import json
@@ -50,12 +51,12 @@ import collections
 
 import numpy as np
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 from lhm_align_dp import load_rows
 from lhm_align_line import load_v98_verses
 from lhm_align_row7 import T2S
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 OUTDIR = os.path.join(BASE, "work", "lhm_align_page")
 
 # 参数

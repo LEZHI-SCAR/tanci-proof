@@ -7,9 +7,11 @@
 输出：
     work/hui_cross.json  {回号: {"title":..., "lian":[...], "src":...}}
 """
+import os
+import config_paths as _cfg
 import os, re, json, glob, collections, difflib
 
-WORK = r"D:\Program Files\WorkBuddy\bshtmp\books\tianyuhua_pai"
+WORK = os.path.join(_cfg.BASE, r"books\tianyuhua_pai")
 OCR = os.path.join(WORK, "ocr")
 TOC = os.path.join(WORK, "work", "toc_table.json")
 OUT = os.path.join(WORK, "work", "hui_cross.json")

@@ -30,6 +30,7 @@
   强行切断句子 ⇒ 系统性污染句长分布。
   跨窗的那一句会在窗末 flush（占比 ~1/224 ≈ 0.4%），已在文档中注明。
 """
+import config_paths as _cfg
 import os
 import sys
 import json
@@ -39,7 +40,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 LABELS = ["NONE", "，", "。", "？", "！"]

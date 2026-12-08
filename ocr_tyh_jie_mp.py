@@ -17,6 +17,8 @@
 
 本管线输出「逐栏 JSON」，供上层与排印本对齐融合。
 """
+import os
+import config_paths as _cfg
 import os, sys, json, time, argparse, re
 import multiprocessing as mp
 
@@ -24,7 +26,7 @@ import numpy as np
 import cv2
 from PIL import Image
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import book_registry as REG

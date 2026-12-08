@@ -17,6 +17,7 @@
   * 每行的几何坐标（供竖排列重建）
   * 绣像清单
 """
+import config_paths as _cfg
 import os
 import re
 import xml.etree.ElementTree as ET
@@ -76,7 +77,7 @@ def text_of(lines):
 def main():
     import collections
     import sys
-    NEWBOOK = r"D:\文稿夹\新书"
+    NEWBOOK = _cfg.NEWBOOK
     samples = [
         (os.path.join(NEWBOOK, "天雨花-陶贞怀",
                       "民国二十三年(1934)标点排印本",

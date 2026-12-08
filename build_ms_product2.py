@@ -19,6 +19,7 @@
   python build_ms_product2.py --spec zixuji_ms
   python build_ms_product2.py --spec jinyuan_ms
 """
+import config_paths as _cfg
 import argparse
 import glob
 import json
@@ -30,7 +31,7 @@ from collections import Counter
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 import lhm_grid_cands_text as GT  # noqa: E402
 
@@ -41,12 +42,12 @@ SPECS = {
     "zixuji_ms": dict(
         title="子虛記",
         primary="ocr2", fallback="ocr_row_fb",
-        out="D:/文稿夹/新书/子虛記-機械校對版.txt",
+        out=os.path.join(_cfg.NEWBOOK, r"子虛記-機械校對版.txt"),
     ),
     "jinyuan_ms": dict(
         title="金魚緣",
         primary="ocr_row", fallback=None,
-        out="D:/文稿夹/新书/金魚緣-機械校對版.txt",
+        out=os.path.join(_cfg.NEWBOOK, r"金魚緣-機械校對版.txt"),
         need_reorder=True,
     ),
 }

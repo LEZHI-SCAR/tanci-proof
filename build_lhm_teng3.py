@@ -68,6 +68,7 @@ v3 初版用「相邻两列 = 一联 ⇒ 上句「，」、下句「。」」来
     python build_lhm_teng3.py punct --audit <tsv>         # 额外出逐列审计表
 ⚠️ 默认**不覆盖**已交付的 `榴花梦-機械校對版.txt`，请显式指定 --out。
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -76,11 +77,11 @@ import time
 import argparse
 import collections
 
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-NEWBOOK = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+NEWBOOK = _cfg.NEWBOOK
 TENG_DIR = os.path.join(NEWBOOK, "榴花梦-李桂玉", "誊印全本")
 # ★ 底稿版本定案：**base3**（按册号数字排序 ⇒ 行序 = 书序）。
 #   base2 用的是 `sorted(glob.glob(...))` 文件名字符串序

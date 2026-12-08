@@ -33,12 +33,13 @@ evalE 0.30 / evalF 0.40），但**不能按评测集调参**（那是拿测试�
 
 这是本模块的核心贡献：**推理期零标注依赖**。
 """
+import config_paths as _cfg
 import os
 import sys
 
 import numpy as np
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 LABELS = ["NONE", "，", "。", "？", "！"]
 
 

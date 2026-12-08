@@ -198,3 +198,4 @@ parsed.json
 !/verify_zy_trad_verses.py
 !/verse_layer.py
 !/zhconv.py
+!/config_paths.py

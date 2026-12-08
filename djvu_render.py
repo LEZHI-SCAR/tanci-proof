@@ -39,6 +39,7 @@ djvu_render.py — CADAL 来源 .djvu 影印扫描件 -> 位图（PNG/JPEG/...�
 
 from __future__ import annotations
 
+import config_paths as _cfg
 import json
 import os
 import re
@@ -66,7 +67,7 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 WORK = os.path.join(BASE, "djvu_work")
 RUNTIME = os.path.join(WORK, "_runtime")
 
-MSYS = r"D:/msys64"
+MSYS = _cfg.MSYS
 UCBIN = os.path.join(MSYS, "ucrt64", "bin")
 PKG_CACHE = os.path.join(MSYS, "var", "cache", "pacman", "pkg")
 BSDTAR = os.path.join(MSYS, "usr", "bin", "bsdtar.exe")

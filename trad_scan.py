@@ -15,6 +15,8 @@
 纯繁体 > 0.85；纯简体 < 0.15；混合居中。
 另统计「繁体专属字」在语料中的绝对密度，作为域失配的直接证据。
 """
+import os
+import config_paths as _cfg
 import os, sys, glob
 
 # 严格一对一简繁配对（简体 -> 繁体）
@@ -199,7 +201,7 @@ def scan(text):
 
 
 def main():
-    roots = sys.argv[1:] or [r"D:/文稿夹/新书"]
+    roots = sys.argv[1:] or [_cfg.NEWBOOK]
     print("简体专属字 %d 个，繁体专属字 %d 个" % (len(SIMP_CH), len(TRAD_CH)))
     print("-" * 96)
     print("%-46s %8s %10s %10s" % ("文件", "繁体占比", "繁/万字", "简/万字"))

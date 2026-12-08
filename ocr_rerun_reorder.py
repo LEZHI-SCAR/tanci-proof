@@ -23,6 +23,7 @@
   python ocr_rerun_reorder.py --workers 8 --threads 2
   python ocr_rerun_reorder.py --verify-only          # 只核对卷/页映射
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -31,10 +32,10 @@ import time
 import argparse
 import multiprocessing as mp
 
-SRC = r"D:\文稿夹\新书\榴花梦-李桂玉\誊印全本"
-DST = r"D:\文稿夹\新书\榴花梦-李桂玉\誊印全本_正序"
-MODELS = r"D:/Program Files/WorkBuddy/ocr_pipeline/models"
-HERE = r"D:\Program Files\WorkBuddy\bshtmp"
+SRC = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉\誊印全本")
+DST = os.path.join(_cfg.NEWBOOK, r"榴花梦-李桂玉\誊印全本_正序")
+MODELS = _cfg.OCR_MODELS
+HERE = _cfg.BASE
 
 
 def vol_key(name):
@@ -100,7 +101,7 @@ def done_pages(txt_path):
 def worker(args):
     (items, wid, threads, dst) = args
     sys.path.insert(0, HERE)
-    sys.path.insert(0, os.path.join(r"D:\Program Files\WorkBuddy\ocr_pipeline",
+    sys.path.insert(0, os.path.join(_cfg.OCR_HOME,
                                     "scripts"))
     import ocr_threadlimit
     ocr_threadlimit.limit(threads)

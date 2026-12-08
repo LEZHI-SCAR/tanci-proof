@@ -55,13 +55,14 @@
 【解释器】D:/Python/Python314/python.exe （纯标准库 + opencc）
 """
 
+import config_paths as _cfg
 import os
 import re
 import json
 import argparse
 from collections import Counter, defaultdict
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 SRC = os.path.join(BASE, "work", "docx", "笔生花_精校本_第七回.txt")
 OUT_DIR = os.path.join(BASE, "work", "bsh_gold")
 

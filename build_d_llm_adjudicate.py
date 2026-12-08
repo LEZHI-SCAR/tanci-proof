@@ -22,6 +22,7 @@
   # ② 正式跑（需要 work/llm_conf.json）
   python build_d_llm_adjudicate.py --limit 200
 """
+import config_paths as _cfg
 import argparse
 import base64
 import csv
@@ -36,7 +37,7 @@ from collections import Counter
 import numpy as np
 from PIL import Image
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 HAN = re.compile(r"[\u4e00-\u9fff]")

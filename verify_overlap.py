@@ -14,6 +14,7 @@
   B) train_x/test_y + .vocab.json    （本机构建格式）
   C) train_x + .npz.vocab.json       （留出卷格式）
 """
+import config_paths as _cfg
 import os
 import re
 import json
@@ -22,7 +23,7 @@ import argparse
 import numpy as np
 import opencc
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 HAN = re.compile(r"[一-鿿]")
 _t2s = opencc.OpenCC("t2s")
 

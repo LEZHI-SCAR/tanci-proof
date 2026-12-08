@@ -24,6 +24,7 @@
   * **同书异段**：同一本书但不同卷/段 -> 可作泛化结论（弱）
   * **无重叠**：完全不相干 -> 可作泛化结论（强）
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -31,8 +32,8 @@ import json
 import glob
 import collections
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-NEWBOOK = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+NEWBOOK = _cfg.NEWBOOK
 HAN = re.compile(r"[一-鿿]")
 RE_JUAN = re.compile(r"^\s*第([一二三四五六七八九十百零]+)卷\s*$")
 

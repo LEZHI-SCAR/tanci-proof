@@ -12,6 +12,7 @@
 用法：
   python qc_ms_product.py --spec zixuji_ms
 """
+import config_paths as _cfg
 import argparse
 import json
 import os
@@ -19,7 +20,7 @@ import re
 import sys
 from collections import Counter
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 from build_ms_product2 import SPECS, load_units  # noqa: E402
 

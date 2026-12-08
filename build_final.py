@@ -3,13 +3,15 @@
 用法：python build_final.py [起始页] [结束页]
 输出：D:\\文稿夹\\新书\\繡像筆生花-機械校對版.txt
 """
+import os
+import config_paths as _cfg
 import os, sys, json, time, re
-sys.path.insert(0, r"D:\Program Files\WorkBuddy\bshtmp")
+sys.path.insert(0, _cfg.BASE)
 import numpy as np
 import make_final as M
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
-OUTDIR = r"D:\文稿夹\新书"
+BASE = _cfg.BASE
+OUTDIR = _cfg.NEWBOOK
 OUTFILE = os.path.join(OUTDIR, "繡像筆生花-機械校對版.txt")
 
 

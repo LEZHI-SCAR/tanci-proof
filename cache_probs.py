@@ -11,6 +11,7 @@
 产物：work/probs_cache/<model>__<eval>.npz
       含 type_probs[N,5] / bnd_probs[N,2] / gold[N] / valid[N]
 """
+import config_paths as _cfg
 import os
 import sys
 import json
@@ -19,7 +20,7 @@ import argparse
 import numpy as np
 import torch
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 CACHE = os.path.join(BASE, "work", "probs_cache")
 
 

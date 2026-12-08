@@ -32,6 +32,7 @@
 
 【解释器】D:/Python/Python314/python.exe
 """
+import config_paths as _cfg
 import os
 import re
 import json
@@ -39,7 +40,7 @@ import random
 import sys
 from collections import Counter, defaultdict
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 SRC = os.path.join(BASE, "work", "docx", "笔生花_精校本_第七回.txt")
 OUT = os.path.join(BASE, "work", "bsh_gold")
 

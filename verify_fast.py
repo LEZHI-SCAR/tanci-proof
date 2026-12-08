@@ -4,6 +4,7 @@
 用法:
     python verify_fast.py --model models/punct_bert_p8.pt --chars 8000
 """
+import config_paths as _cfg
 import os
 import sys
 import time
@@ -12,7 +13,7 @@ import argparse
 import numpy as np
 import torch
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import train_punct_bert as T

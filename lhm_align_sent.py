@@ -22,6 +22,7 @@
 
 输出：work/lhm_align_sent/vNNN.json  {col2sent: [[col, sent], ...]}
 """
+import config_paths as _cfg
 import os
 import re
 import sys
@@ -34,7 +35,7 @@ import collections
 import numpy as np
 import opencc
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 VOLS = os.path.join(BASE, "work", "lhm_v98_vols")
 HAN = re.compile(r"[一-鿿]")
 PUNCT = "，。？！：；、"

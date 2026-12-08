@@ -32,9 +32,11 @@
 这比让模型端到端学一切更可靠，也更符合「上下文语义权重最大」的要求
 （模型仍然独立判断每个散文句的标点类型）。
 """
+import os
+import config_paths as _cfg
 import os, sys, json, re, collections
 
-BASE = r"D:\Program Files\WorkBuddy\bshtmp"
+BASE = _cfg.BASE
 sys.path.insert(0, BASE)
 
 import tanci_rules

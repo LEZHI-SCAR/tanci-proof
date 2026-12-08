@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>《玉釧緣》人工校字工作台</title>
+<style>
+:root{
+  --paper:#f7f5ef; --card:#fffefb; --ink:#23201b; --ink2:#5b554a; --ink3:#8a8375;
+  --line:#ded8ca; --line2:#c9c1ae; --accent:#8c2f2f; --accent2:#2f6b4f;
+  --warn:#a5670a; --shadow:0 1px 3px rgba(0,0,0,.07),0 6px 22px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font:14px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+header{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  padding:10px 18px;background:var(--card);border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:20;box-shadow:var(--shadow);
+}
+h1{font-size:16px;margin:0;letter-spacing:.04em;font-weight:600}
+h1 small{color:var(--ink3);font-weight:400;margin-left:8px;letter-spacing:0}
+.stat{display:flex;gap:14px;font-size:12px;color:var(--ink2);align-items:center}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{flex:1;min-width:140px;height:7px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),#5a9a76);width:0;transition:width .18s}
+button,select,input{font:inherit;color:inherit}
+button{
+  background:var(--card);border:1px solid var(--line2);border-radius:5px;
+  padding:5px 11px;cursor:pointer;transition:.13s;
+}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.pri:hover{filter:brightness(1.08);color:#fff}
+select,input[type=text]{
+  background:var(--card);border:1px solid var(--line2);border-radius:5px;padding:4px 8px;
+}
+main{display:flex;height:calc(100vh - 49px)}
+#list{
+  width:330px;flex:none;border-right:1px solid var(--line);background:var(--card);
+  display:flex;flex-direction:column;
+}
+#list .toolbar{padding:8px 10px;border-bottom:1px solid var(--line);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#list .toolbar select{flex:1;min-width:90px;font-size:12px}
+#rows{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.row{
+  display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;
+  padding:6px 10px;border-bottom:1px solid #f0ece2;cursor:pointer;font-size:12.5px;
+}
+.row:hover{background:#faf7ef}
+.row.on{background:#f3ead9;box-shadow:inset 3px 0 0 var(--accent)}
+.row .dot{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.row.a .dot{background:var(--accent)}     /* 刻本为正 */
+.row.b .dot{background:var(--accent2)}    /* 整理本为正 */
+.row.u .dot{background:var(--warn)}       /* 存疑 */
+.row .t{color:var(--ink3);font-size:11px;font-variant-numeric:tabular-nums}
+.row .p{color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .p b{color:var(--ink);font-weight:600}
+#detail{flex:1;overflow-y:auto;padding:18px 22px;min-width:0}
+.gal{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.plate{
+  background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:12px;box-shadow:var(--shadow);
+}
+.plate h3{margin:0 0 8px;font-size:12px;color:var(--ink3);font-weight:600;letter-spacing:.08em}
+#cellImg{
+  image-rendering:pixelated;display:block;background:#fff;border:1px solid var(--line);
+  cursor:zoom-in;width:300px;height:auto;
+}
+#stripImg{
+  image-rendering:pixelated;display:block;background:#fff;width:179px;height:auto;
+}
+.stripwrap{
+  max-height:660px;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);
+  background:#fff;width:max-content;
+}
+.stripwrap::-webkit-scrollbar{width:8px}
+.stripwrap::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+.plate .tip{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.6}
+.ev{flex:1;min-width:330px;display:flex;flex-direction:column;gap:14px}
+.cands{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cand{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;box-shadow:var(--shadow)}
+.cand .k{font-size:11px;color:var(--ink3);letter-spacing:.06em}
+.cand .v{font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;font-size:40px;line-height:1.25;margin:4px 0 2px}
+.cand .s{font-size:11.5px;color:var(--ink2)}
+.ctx{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;box-shadow:var(--shadow)}
+.ctx h4{margin:0 0 6px;font-size:11px;color:var(--ink3);letter-spacing:.08em;font-weight:600}
+.ctx p{margin:0;font-family:"Songti SC","SimSun","Noto Serif CJK SC",serif;font-size:17px;line-height:1.9;word-break:break-all}
+.ctx p em{font-style:normal;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:1px}
+.judge{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.judge button{
+  padding:11px 8px;border-radius:8px;font-size:14px;background:var(--card);
+  border:1px solid var(--line2);box-shadow:var(--shadow);
+}
+.judge button b{display:block;font-size:17px;margin-bottom:2px;font-weight:600}
+.judge button i{font-style:normal;font-size:11px;color:var(--ink3)}
+.judge button.j1:hover{border-color:var(--accent);background:#fbf1f1}
+.judge button.j2:hover{border-color:var(--accent2);background:#eef7f2}
+.judge button.j3:hover{border-color:var(--warn);background:#fdf6e9}
+.meta{font-size:11.5px;color:var(--ink3);line-height:1.9}
+.meta code{background:#efeade;padding:1px 5px;border-radius:3px;font-size:11px}
+#note{width:100%;margin-top:2px}
+.ans{margin-top:6px;font-size:12px;color:var(--accent2);min-height:18px}
+.ans.bad{color:var(--accent)}
+/* D-⑨ 人機分工 */
+.mtag{background:#e8eef7;color:#3a5a8c;border:1px solid #c9d8ee;border-radius:3px;
+      padding:0 4px;margin-left:5px;font-size:10.5px}
+.htag{background:#eaf3ec;color:#3d7a4e;border:1px solid #c6dfcd;border-radius:3px;
+      padding:0 4px;margin-left:5px;font-size:10.5px}
+.gtag{background:#fbf0e2;color:#9a5a1a;border:1px solid #ecd7b6;border-radius:3px;
+      padding:0 4px;margin-left:5px;font-size:10.5px}
+.ttag{background:#fdeaea;color:#a03a3a;border:1px solid #f0cfcf;border-radius:3px;
+      padding:0 4px;margin-left:5px;font-size:10.5px}
+.stag{background:#f2f0ea;color:#8a8375;border:1px solid #e2ded2;border-radius:3px;
+      padding:0 4px;margin-left:5px;font-size:10.5px;font-variant-numeric:tabular-nums}
+.stag.mid{background:#fbf3e2;color:#96702a;border-color:#ecdcbb}
+.stag.hi{background:#fdeaea;color:#a03a3a;border-color:#f0cfcf;font-weight:600}
+.mhint{margin-top:8px;padding:7px 9px;border:1px dashed var(--line2);border-radius:6px;
+       background:#fbfaf6;font-size:12px;color:var(--ink2);line-height:1.8}
+.mhint .mlab{color:#a5670a;font-size:11px;margin-right:4px}
+.mhint .muted{color:var(--ink3);font-size:11.5px}
+.mhint b.mA{color:#2f6b45}.mhint b.mB{color:#9a3b3b}.mhint b.mU{color:#8a8375}
+.mhint b.snum{font-size:14px;color:#8a8375}
+.mhint b.snum.mid{color:#96702a}.mhint b.snum.hi{color:#a03a3a}
+.adopt{margin-left:6px;padding:1px 8px;font-size:11px;border:1px solid var(--line2);
+      border-radius:4px;background:#fff;color:var(--ink2);cursor:pointer}
+.adopt:hover{background:#eef3fa;border-color:var(--accent)}
+.tk{font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:3px;white-space:nowrap}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.8}
+#lightbox{
+  position:fixed;inset:0;background:rgba(24,20,14,.9);display:none;z-index:50;
+  align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:zoom-out;
+}
+#lightbox img{image-rendering:pixelated;max-width:92vw;max-height:84vh;background:#fff}
+#lightbox .cap{color:#ddd;font-size:12px}
+@media (max-width:900px){ #list{width:250px} .gal{flex-direction:column} }
+</style>
+</head>
+<body>
+<header>
+  <h1>《玉釧緣》人工校字工作台<small>刻本 × 1987 整理本 · 異文裁決</small></h1>
+  <div class="stat">
+    <span>已判 <b id="sDone">0</b>/<b id="sTotal">0</b></span>
+    <span>刻本為正 <b id="sA">0</b></span>
+    <span>整理本為正 <b id="sB">0</b></span>
+    <span>存疑 <b id="sU">0</b></span>
+  </div>
+  <div class="bar"><i id="sBar"></i></div>
+  <button id="btnExport">匯出 TSV</button>
+  <button id="btnImport">匯入 TSV</button>
+  <input type="file" id="fileIn" accept=".tsv" style="display:none">
+  <button id="btnReset" title="清除本工作台的本地暫存">清空</button>
+</header>
+
+<main>
+  <section id="list">
+    <div class="toolbar">
+      <select id="fTier">
+        <option value="">全部層級</option>
+        <option value="P">P 待人工</option>
+        <option value="R">R 傾向參考</option>
+        <option value="C">C 校準批</option>
+      </select>
+      <select id="fState">
+        <option value="all">全部</option>
+        <option value="todo">未判</option>
+        <option value="a">刻本為正</option>
+        <option value="b">整理本為正</option>
+        <option value="u">存疑</option>
+      </select>
+      <select id="fJuan"><option value="">全部卷</option></select>
+      <select id="fLane">
+        <option value="human">我的待辦（人工池）</option>
+        <option value="all">全部</option>
+        <option value="machine">機器池</option>
+        <option value="mdone">機器已完成</option>
+        <option value="humandone">人工已完成</option>
+        <option value="gtodo">字形待核（歧义字）</option>
+        <option value="third">模型读出第三字（重点核）</option>
+      </select>
+      <select id="fSort" title="列表排序">
+        <option value="sus">按可疑度↓（優先看最可疑的）</option>
+        <option value="id">按 id 順序</option>
+        <option value="juan">按卷序</option>
+        <option value="scoreup">按可疑度↑（先做最有把握的）</option>
+      </select>
+      <select id="fSus" title="可疑度门槛">
+        <option value="">全部可疑度</option>
+        <option value="70">≥70 分（最可疑）</option>
+        <option value="50">≥50 分</option>
+        <option value="40">≥40 分</option>
+        <option value="30">≥30 分</option>
+        <option value="20">≥20 分</option>
+      </select>
+      <label class="tk"><input type="checkbox" id="takeOver"> 接管機器池</label>
+      <button id="btnCalib" title="切換是否顯示模型提示（僅供參考，非裁決依據）">模型提示：開</button>
+    </div>
+    <div id="rows"></div>
+  </section>
+
+  <section id="detail">
+    <div class="gal">
+      <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+        <div class="plate">
+          <h3>字格（目標字近似範圍）</h3>
+          <img id="cellImg" alt="字格">
+          <div class="tip">按 OCR 字格帶裁出。<b>格帶與真實字形錯位約半格</b>，此處僅作參考。</div>
+        </div>
+        <div class="plate">
+          <h3>上下文（連續欄圖，紅框＝目標字）</h3>
+          <div class="stripwrap"><img id="stripImg" alt="上下文"></div>
+          <div class="tip">同欄連續圖，<b>目標上下各 2 格、紅框標出目標字</b>；每個字<b>完整可讀</b>，<b>以紅框內的字為準</b>。可滾動／點擊放大。</div>
+        </div>
+      </div>
+
+      <div class="ev">
+        <div class="cands">
+          <div class="cand">
+            <div class="k">A · 刻本此處</div>
+            <div class="v" id="vDc">—</div>
+            <div class="s">刻本 OCR 讀字（當前依據）</div>
+          </div>
+          <div class="cand">
+            <div class="k">B · 整理本此處</div>
+            <div class="v" id="vNc">—</div>
+            <div class="s">1987 整理本正字（簡轉繁）</div>
+          </div>
+        </div>
+
+        <div class="ctx">
+          <h4>刻本側上下文（縱排從右至左，橫排呈現）</h4>
+          <p id="ctxK"></p>
+        </div>
+        <div class="ctx">
+          <h4>整理本側上下文</h4>
+          <p id="ctxZ"></p>
+        </div>
+
+        <div class="judge">
+          <button class="j1" data-v="A"><b>整訛刻正</b><i>刻本此處為正 · 快捷鍵 1</i></button>
+          <button class="j2" data-v="B"><b>刻訛整正</b><i>整理本此處為正 · 快捷鍵 2</i></button>
+          <button class="j3" data-v="U"><b>存疑</b><i>字形不可判 · 快捷鍵 3</i></button>
+        </div>
+        <div class="mhint" id="sushint"></div>
+        <div class="mhint" id="mhint"></div>
+        <div>
+          <input type="text" id="note" placeholder="備註（可留空）— 快捷鍵 4 聚焦">
+          <div class="ans" id="ans"></div>
+        </div>
+        <div class="meta" id="meta"></div>
+        <div class="hint">
+          快捷鍵：<code>1</code> 刻本為正　<code>2</code> 整理本為正　<code>3</code> 存疑　
+          <code>5</code> 採納機器結果　<code>←</code>/<code>→</code> 上下條　<code>空格</code> 跳過　<code>4</code> 備註<br>
+          <b>人機分工</b>：列表預設只顯示<b>人工池</b>；機器池的條目帶「機」標籤，
+          機器已判的會顯示<b>機器初判 + 模型讀到的字</b>（弱信號，僅供參考）。
+          積分不足時可勾「<b>接管機器池</b>」把機器未做的也一併做掉。<br>
+          <b>判讀依據</b>：以<b>上下文欄圖紅框內的字</b>為準（每字完整可讀）；
+          左側「字格」只是近似範圍，可能切掉筆畫，勿單獨據此下判斷。
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox"><img id="lbImg" alt=""><div class="cap" id="lbCap"></div></div>
+
+<script src="items_old_v1.js"></script>
+<script src="zoom_map.js"></script>
+<script src="llm_full.js"></script>
+<script src="assignment.js"></script>
+<script src="judgment_seed.js"></script>
+<script src="glyph_todo.js"></script>
+<script src="third_char.js"></script>
+<script src="signal.js"></script>
+<script>
+(function(){
+"use strict";
+const ITEMS = window.ITEMS || [];
+const ZOOM = window.ZOOM || {};
+const LLM_MAP = {}; (window.LLM||[]).forEach(x=>{ LLM_MAP[x.id]=x; });
+const ASG = {}; (window.ASSIGN||[]).forEach(x=>{ ASG[x.id]=x; });
+const GTODO = window.GTODO || {};
+const THIRD = window.THIRD || {};
+const SIGNAL = window.SIGNAL || {};
+const KEY = "ycy_adjudicate_v1";
+const $ = s => document.querySelector(s);
+let answers = load();
+let cur = -1;
+let calib = false;
+
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(answers)); }catch(e){} }
+
+/* 種子：服務端已保存的人工判斷（斷點不依賴瀏覽器 localStorage） */
+function mergeSeed(){
+  const seed = window.SEED || {};
+  let n=0, keep=0;
+  for(const id in seed){
+    const s=seed[id], a=answers[id];
+    // ★ 種子（服務端已保存的人工判定）為權威：localStorage 只在**更新**時才覆蓋它
+    //   避免舊的瀏覽器暫存把人工判定改掉（曾出現「我判 A=0」）
+    if(!a){
+      answers[id] = {v:s.v, note:s.note||"", ts:s.ts||0};
+      n++;
+    } else {
+      const local = a.ts||0, srv = s.ts||0;
+      if(srv > local){
+        answers[id] = {v:s.v, note:s.note||"", ts:srv};
+        n++;
+      } else {
+        keep++;                       // 本地較新 ⇒ 保留本地
+      }
+    }
+  }
+  if(n) save();
+  return {n, keep};
+}
+
+/* ---------- 篩選 ---------- */
+function juanList(){
+  const s=new Set(); ITEMS.forEach(it=>s.add(it.juan));
+  return [...s].sort((a,b)=>a-b);
+}
+function fillJuan(){
+  const sel=$("#fJuan"); juanList().forEach(j=>{
+    const o=document.createElement("option"); o.value=j; o.textContent="第"+j+"卷"; sel.appendChild(o);
+  });
+}
+function susScore(it){ const g=SIGNAL[it.id]; return g ? g.s : 0; }
+
+function filtered(){
+  const t=$("#fTier").value, st=$("#fState").value, j=$("#fJuan").value;
+  const lane=$("#fLane").value, takeOver=$("#takeOver").checked;
+  const minSus=$("#fSus").value;
+  return ITEMS.filter(it=>{
+    if(t && it.tier!==t) return false;
+    if(j!=="" && String(it.juan)!==j) return false;
+    const a=answers[it.id];
+    if(st==="todo") return !a;
+    if(st==="a") return a && a.v==="A";
+    if(st==="b") return a && a.v==="B";
+    if(st==="u") return a && a.v==="U";
+    const as=ASG[it.id];
+    if(lane==="human"){
+      // 人工池：分給人的未判條目（接管後也含機池未判）
+      if(!as) return true;
+      if(as.l==="human") return true;
+      return takeOver && as.s==="todo_machine";
+    }
+    if(lane==="machine") return as && as.l==="machine";
+    if(lane==="mdone")  return as && as.s==="machine_done";
+    if(lane==="humandone") return as && as.s==="human_done";
+    if(lane==="gtodo") return !!GTODO[it.id];
+    if(lane==="third") return !!THIRD[it.id];
+    if(minSus!=="" && susScore(it) < parseInt(minSus,10)) return false;
+    return true;
+  });
+}
+
+/* ---------- 列表 ---------- */
+function sortList(fl){
+  const mode=$("#fSort").value;
+  const arr=fl.slice();
+  if(mode==="sus")       arr.sort((a,b)=> susScore(b)-susScore(a) || a.id-b.id);
+  else if(mode==="scoreup") arr.sort((a,b)=> susScore(a)-susScore(b) || a.id-b.id);
+  else if(mode==="juan")  arr.sort((a,b)=> a.juan-b.juan || a.id-b.id);
+  else                    arr.sort((a,b)=> a.id-b.id);
+  return arr;
+}
+
+function renderList(){
+  const box=$("#rows"); box.innerHTML="";
+  const fl=sortList(filtered());
+  for(const it of fl){
+    const a=answers[it.id];
+    const d=document.createElement("div");
+    d.className="row"+(a?" "+a.v.toLowerCase():"")+(it.id===cur?" on":"");
+    d.dataset.id=it.id;
+    d.innerHTML=`<span class="dot"></span>
+      <span class="p"><b>${it.dc}</b> ↔ ${it.nc} <span class="t">卷${it.juan}</span></span>
+      <span class="t">${it.id}</span>`;
+    const as=ASG[it.id], lm=LLM_MAP[it.id];
+    if(as && as.l==="machine"){
+      const b=document.createElement("span");
+      b.className="t mtag";
+      b.textContent = as.s==="machine_done" && lm
+        ? ("機:"+lm.a+(lm.r?("·"+lm.r):"")) : "機";
+      b.title = as.s==="machine_done" ? ("機器已判："+lm.a+"（讀出「"+(lm.r||"")+"」）— 可在右側「採納機器結果」") : "機器池（待機器處理）";
+      d.querySelector(".p").appendChild(b);
+    }
+    if(a){ const b=document.createElement("span"); b.className="t htag";
+      b.textContent="人判"; d.querySelector(".p").appendChild(b); }
+    if(GTODO[it.id]){ const b=document.createElement("span"); b.className="t gtag";
+      b.textContent="字形待核"; b.title="此字為歧义字（繁體形在繁體書中通行），刻本真字須看圖定";
+      d.querySelector(".p").appendChild(b); }
+    if(THIRD[it.id]){ const b=document.createElement("span"); b.className="t ttag";
+      b.textContent="第三字"; b.title="模型讀出的字與兩側候選都不對（讀到「"+THIRD[it.id]+"」）——可能是模型讀錯，也可能是真的第三個字，請重點核";
+      d.querySelector(".p").appendChild(b); }
+    const sg=SIGNAL[it.id];
+    if(sg && sg.s>0){ const b=document.createElement("span");
+      b.className = "t stag s"+(sg.s>=50?" hi":(sg.s>=30?" mid":""));
+      b.textContent = "疑"+sg.s;
+      b.title = "可疑度 "+sg.s+" 分："+sg.w;
+      d.querySelector(".p").appendChild(b); }
+    d.onclick=()=>show(it.id);
+    box.appendChild(d);
+  }
+  if(!fl.length) box.innerHTML='<div style="padding:18px;color:var(--ink3);font-size:12px">無符合條件的條目</div>';
+}
+
+/* ---------- 詳情 ---------- */
+function show(id){
+  const it=ITEMS.find(x=>x.id===id); if(!it) return;
+  cur=id;
+  $("#cellImg").src=it.cell||""; $("#cellImg").style.display=it.cell?"block":"none";
+  const si=$("#stripImg"), sw=si.closest(".stripwrap");
+  si.onload=()=>{ sw.scrollTop=Math.max(0, si.height*0.5 - sw.clientHeight*0.5); };
+  // ★ 优先用 zoom 图（目标上下各 2 格 + 红框）：实测 62.3% vs 栏图 57.2%
+  const zsrc = ZOOM[it.id] ? ZOOM[it.id] : (it.strip||"");
+  si.src=zsrc; si.style.display=zsrc?"block":"none";
+  $("#vDc").textContent=it.dc; $("#vNc").textContent=it.nc;
+  const a=answers[it.id];
+  $("#note").value=a&&a.note?a.note:"";
+  const hit=it.ctx_k.indexOf(it.dc);
+  $("#ctxK").innerHTML = hit>=0
+    ? esc(it.ctx_k.slice(0,hit))+"<em>"+esc(it.dc)+"</em>"+esc(it.ctx_k.slice(hit+it.dc.length))
+    : esc(it.ctx_k);
+  $("#ctxZ").textContent=it.ctx_z||"—";
+  $("#meta").innerHTML=
+    `條目 <code>#${it.id}</code>　卷 <code>${it.juan}</code>　刻本流位置 <code>${it.rec_pos}</code>　`+
+    `整理本位 <code>${it.kb_pos}</code>　層級 <code>${it.tier}</code><br>`+
+    `<span style="color:#8a8375">整欄圖（疑難件）：<code>python work/d_adjudicate/dump_column.py --id ${it.id}</code></span>`;
+  updateMachine();
+  updateSignal();
+  updateAns();
+  renderList();
+  const el=document.querySelector('.row.on'); if(el) el.scrollIntoView({block:"nearest"});
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+/* ---------- 機器初判提示（D-⑥ LLM v3，僅供參考） ---------- */
+function updateMachine(){
+  const box=$("#mhint"); const it=ITEMS.find(x=>x.id===cur);
+  if(!it){ box.innerHTML=""; return; }
+  const lm=LLM_MAP[it.id], as=ASG[it.id];
+  if(!lm){ box.innerHTML = as&&as.l==="machine"
+    ? `<span class="muted">本條在<b>機器池</b>（機器尚未處理）— 你可直接判，或勾選「接管機器池」一併處理。</span>`
+    : `<span class="muted">本條尚無機器初判。</span>`; return; }
+  const nm={A:"刻本為正（整訛刻正）",B:"整理本為正（刻訛整正）",U:"存疑（字形不可判）"}[lm.a]||lm.a;
+  box.innerHTML =
+    `<span class="mlab">機器初判（弱信號·僅供參考）</span> `+
+    `<b class="m${lm.a}">${esc(lm.a)}</b> ${esc(nm)}`+
+    (lm.r? `　·　模型讀到的字：<b>${esc(lm.r)}</b>`:"")+
+    `　<button id="btnAdopt" class="adopt">採納機器結果（快捷鍵 5）</button>`;
+  const b=$("#btnAdopt");
+  if(b) b.onclick=()=>setAns(lm.a);
+}
+
+/* ---------- 可疑度（D-⑫：機器信號聚合，僅供排序與提示） ---------- */
+function updateSignal(){
+  const el=$("#sushint"); const it=ITEMS.find(x=>x.id===cur);
+  if(!el){ return; }
+  const sg=it?SIGNAL[it.id]:null;
+  if(!sg){ el.innerHTML=`<span class="muted">本條無機器信號（模型未跑過此條）。</span>`; return; }
+  el.innerHTML =
+    `<span class="mlab">可疑度</span> <b class="snum${sg.s>=50?" hi":(sg.s>=30?" mid":"")}">${sg.s}</b> 分`+
+    (sg.n? `　·　${sg.n} 個模型讀字`:"")+
+    (sg.r? `　·　各模型讀字：<b>${esc(sg.r)}</b>`+
+        (sg.c==="nc"?"　→ 讀對了整理本側字（此類模型錯率僅 25%）"
+          :(sg.c==="dc"?"　→ 多半是把繁體讀成了簡體（此類模型錯率 81%）"
+          :(sg.c==="third"?"　→ 與兩側候選都不對（可能是真的第三個字）"
+          :"　→ 各模型讀字不一致"))):"")+
+    `<br><span class="muted">${esc(sg.w)}</span>`;
+}
+function updateAns(){
+  const el=$("#ans"), it=ITEMS.find(x=>x.id===cur); if(!it){el.textContent="";return;}
+  const a=answers[it.id];
+  if(!a){ el.textContent=""; el.className="ans"; return; }
+  const map={A:"已判：刻本此處為正（整訛刻正）",B:"已判：整理本此處為正（刻訛整正）",U:"已判：存疑（字形不可判）"};
+  let s=map[a.v]||"";
+  const lm=LLM_MAP[it.id];
+  if(calib && lm){
+    s+= "　｜機器初判："+lm.a+(lm.r?("（讀出「"+lm.r+"」）"):"");
+  }
+  el.className="ans";
+  el.textContent=s;
+}
+function setAns(v){
+  const it=ITEMS.find(x=>x.id===cur); if(!it) return;
+  answers[it.id]={v:v, note:$("#note").value, ts:Date.now()};
+  save(); updateAns(); renderList(); updateStats(); updateSignal();
+  const fl=filtered(); const i=fl.findIndex(x=>x.id===cur);
+  if(i>=0 && i+1<fl.length) show(fl[i+1].id);
+}
+function updateStats(){
+  let a=0,b=0,u=0;
+  Object.values(answers).forEach(x=>{ if(x.v==="A")a++; else if(x.v==="B")b++; else if(x.v==="U")u++; });
+  const d=a+b+u;
+  $("#sDone").textContent=d; $("#sA").textContent=a; $("#sB").textContent=b; $("#sU").textContent=u;
+  $("#sBar").style.width=(100*d/Math.max(1,ITEMS.length))+"%";
+}
+
+/* ---------- 導入匯出 ---------- */
+function exportTSV(){
+  const head=["item_id","tier","juan","rec_pos","dc","nc","choice","note","ts","lane","llm_answer","llm_read"];
+  const lines=[head.join("\t")];
+  ITEMS.forEach(it=>{
+    const a=answers[it.id]; if(!a) return;
+    const as=ASG[it.id], lm=LLM_MAP[it.id];
+    lines.push([it.id,it.tier,it.juan,it.rec_pos,it.dc,it.nc,a.v,(a.note||"").replace(/[\t\r\n]/g," "),a.ts||"",
+                as?as.l:"", lm?lm.a:"", lm?lm.r:""].join("\t"));
+  });
+  const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/tab-separated-values"});
+  const url=URL.createObjectURL(blob);
+  const d=document.createElement("a"); d.href=url;
+  d.download="judgment_"+(calib?"calib":"batch")+"_"+new Date().toISOString().slice(0,10)+".tsv";
+  d.click(); URL.revokeObjectURL(url);
+}
+function importTSV(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const lines=rd.result.replace(/^\ufeff/,"").split(/\r?\n/).filter(Boolean);
+    if(!lines.length) return;
+    const head=lines[0].split("\t"); const ix=n=>head.indexOf(n);
+    const iId=ix("item_id"), iV=ix("choice"), iN=ix("note"), iT=ix("ts");
+    for(let i=1;i<lines.length;i++){
+      const c=lines[i].split("\t");
+      if(iId<0||iV<0) continue;
+      answers[c[iId]]={v:c[iV], note:iN>=0?(c[iN]||""):"", ts:iT>=0?(parseInt(c[iT])||Date.now()):Date.now()};
+    }
+    save(); updateStats(); renderList(); updateAns();
+    alert("已匯入 "+Object.keys(answers).length+" 條");
+  };
+  rd.readAsText(file,"utf-8");
+}
+
+/* ---------- 互動 ---------- */
+document.querySelectorAll(".judge button").forEach(b=>b.onclick=()=>setAns(b.dataset.v));
+$("#btnExport").onclick=exportTSV;
+$("#btnImport").onclick=()=>$("#fileIn").click();
+$("#fileIn").onchange=e=>{ if(e.target.files[0]) importTSV(e.target.files[0]); };
+$("#btnReset").onclick=()=>{ if(confirm("清除本工作台全部本地暫存？")){ answers={}; save(); updateStats(); renderList(); updateAns(); } };
+$("#btnCalib").onclick=()=>{ calib=!calib;
+  $("#btnCalib").textContent = calib?"模型提示：關":"模型提示：開";
+  $("#btnCalib").style.background = calib?"#f3e2c0":"";
+  updateAns(); };
+["#fTier","#fState","#fJuan","#fLane","#fSort","#fSus"].forEach(s=>$(s).onchange=renderList);
+$("#takeOver").onchange=renderList;
+$("#cellImg").onclick=()=>{ const im=$("#cellImg"); if(!im.src) return;
+  $("#lbImg").src=im.src; $("#lbCap").textContent="字格 #"+(cur+1); $("#lightbox").style.display="flex"; };
+$("#stripImg").onclick=()=>{ const im=$("#stripImg"); if(!im.src) return;
+  $("#lbImg").src=im.src; $("#lbCap").textContent="上下文 #"+(cur+1); $("#lightbox").style.display="flex"; };
+$("#lightbox").onclick=()=>$("#lightbox").style.display="none";
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+  if($("#lightbox").style.display==="flex"){ if(e.key==="Escape")$("#lightbox").style.display="none"; return; }
+  if(e.key==="1") setAns("A");
+  else if(e.key==="2") setAns("B");
+  else if(e.key==="3") setAns("U");
+  else if(e.key==="4") $("#note").focus();
+  else if(e.key==="5"){ const it=ITEMS.find(x=>x.id===cur); const lm=it&&LLM_MAP[it.id];
+    if(lm){ setAns(lm.a); } else if(confirm("本條無機器初判，確定要判為存疑？")) setAns("U"); }
+  else if(e.key==="ArrowRight"||e.key==="j"){ const fl=filtered(); const i=fl.findIndex(x=>x.id===cur); if(i>=0&&i+1<fl.length) show(fl[i+1].id); }
+  else if(e.key==="ArrowLeft"||e.key==="k"){ const fl=filtered(); const i=fl.findIndex(x=>x.id===cur); if(i>0) show(fl[i-1].id); }
+  else if(e.key===" "){ e.preventDefault(); const fl=filtered(); const i=fl.findIndex(x=>x.id===cur); if(i>=0&&i+1<fl.length) show(fl[i+1].id); }
+});
+$("#note").addEventListener("change",()=>{ const it=ITEMS.find(x=>x.id===cur); if(!it) return;
+  if(answers[it.id]){ answers[it.id].note=$("#note").value; save(); } });
+
+/* ---------- 啟動 ---------- */
+fillJuan();
+$("#sTotal").textContent=ITEMS.length;
+const seedInfo=mergeSeed();
+if(seedInfo.n) console.log("已從服務端種子恢復 "+seedInfo.n+" 條人工判斷（本地保留 "+seedInfo.keep+" 條）");
+updateStats(); renderList();
+if(ITEMS.length) show(ITEMS[0].id);
+})();
+</script>
+</body>
+</html>

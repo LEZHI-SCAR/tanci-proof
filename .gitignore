@@ -1,0 +1,89 @@
+# 第三方
+paddleocr_repo/
+node_modules/
+unihan/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+# 模型权重
+models/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.npy
+*.npz
+*.pkl
+# 扫描件 / OCR 原文（版权）
+books/
+djvu_work/
+pages/
+pages_bak2/
+raw/
+raw_bak2/
+title_pages/
+ppt_assets/
+samples/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.zip
+# 正文文本产物（版权）
+pdata*/
+ft_out/
+ft_dataset/
+trad_corpus/
+trad_parallel/
+corpus_epub_all/
+lhm_jj_verses/
+lhm_align_page/
+e60_cache/
+lhm_v98_punct_cands/
+staging_g30/
+tmp_sh/
+corpus/
+ocr_cht/
+ocr_conf/
+layout/
+geom/
+gold_jingdian/
+# work/ 数据产物（只留代码与工作台资产）
+work/**/*.tsv
+work/**/*.txt
+work/**/*.json
+work/**/*.log
+# 日志
+logs/
+log/
+*.log
+# 工作台：证据图 / 备份 / 旧版大数据
+work/d_adjudicate/packs/*/zoom/
+work/d_adjudicate/zoom_all/
+work/d_adjudicate/crops/
+work/d_adjudicate/glyph_crops/
+work/d_adjudicate/glyph_batches/
+work/d_adjudicate/_backup*/
+work/d_adjudicate/_sheets*/
+work/d_adjudicate/items.js
+work/d_adjudicate/items_old_v1.js
+work/d_adjudicate/_*/
+# 本地
+.workbuddy/
+.workbuddy-ai/
+.vscode/
+.idea/
+# 追加：漏网的数据产物
+*.jsonl
+*.pdiparams
+*.pdmodel
+*.SUPERSEDED
+work/ft_infer*/
+work/zy_trad_verses/
+work/zy_*/
+ngram3.json
+cand_wide.json
+word_freq.json
+parsed.json

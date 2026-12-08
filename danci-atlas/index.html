@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>彈詞古籍 · 對照閱讀 —— 明清彈詞刻本智能校訂</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="brand">彈詞古籍</div>
+  <button class="tab active" data-view="collate">對照閱讀</button>
+  <button class="tab" data-view="live">現場辨識</button>
+  <div class="spring"></div>
+  <div class="page-nav">
+    <button id="prev">◀ 前頁</button>
+    <span id="page-ind">—</span>
+    <button id="next">後頁 ▶</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ═══ 對照閱讀 ═══ -->
+  <section class="ban-kuang" id="view-collate">
+    <div class="ban-head">
+      <h2>《<b>玉釧緣</b>》對照閱讀</h2>
+      <span class="sub">新刻玉釧緣全傳 · 道光刻本 —— 一部作品，兩相對照</span>
+      <div class="spring"></div>
+      <span class="hint">左：原葉掃描件（硃框為辨識字格）｜右：現代閱讀版（1987 整理本 · 人工標點）</span>
+    </div>
+    <div class="ban-body">
+      <div class="scan-pane">
+        <div class="scan-stage">
+          <img id="scan-img" alt="原頁掃描件">
+          <svg class="overlay" id="overlay"></svg>
+        </div>
+        <div class="cap">
+          <b>◼ 硃框</b> 為 OCR 辨識字格；<b>虛線框</b> 為有校記之字。
+          懸停任一字格或右側文字，兩側同步聯動。
+        </div>
+        <div class="note-pop" id="note-pop" hidden></div>
+      </div>
+      <div class="modern-pane">
+        <div class="modern-text" id="modern"></div>
+      </div>
+    </div>
+    <div class="player">
+      <button class="pbtn" id="play" title="朗讀本頁"></button>
+      <div class="meta">
+        <div class="t1">說書朗讀 <span id="np-state">· 未播放</span></div>
+        <div class="t2">配樂 <label style="cursor:pointer"><input type="checkbox" id="bg-on" checked> 開</label>
+          <span style="margin-left:12px">音量</span>
+          <input type="range" id="bg-vol" min="0" max="100" value="45" style="width:90px;vertical-align:middle">
+        </div>
+        <div class="bar" id="pbar"><i id="pbar-fill"></i></div>
+      </div>
+      <span class="du" id="ptime">00:00 / 00:00</span>
+      <div class="mode">
+        <button id="m-read" class="on">說書</button>
+        <button id="m-song">唱段</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 現場辨識 ═══ -->
+  <section class="ban-kuang" id="view-live" hidden>
+    <div class="ban-head">
+      <h2>現場辨識</h2>
+      <span class="sub">PP-OCRv4 檢測＋識別 · 瀏覽器本地推理（onnxruntime-web）</span>
+      <div class="spring"></div>
+      <span class="hint">頁圖不上傳服務器，全部在本機推理，速度較慢請耐心</span>
+    </div>
+    <div class="drop-wrap" id="drop-wrap">
+      <div class="dropzone" id="dropzone">
+        <div class="big">拖 入 掃 描 頁</div>
+        <div class="sm">
+          支援 JPG / PNG（建議單頁）；拖拽或<span class="zhu">點擊選擇文件</span><br>
+          辨識為行級文字框（檢測 → 識別 → 疊加回原圖）；
+          字格級精對照需 Python 管線預處理，當前僅《玉釧緣》內置。
+        </div>
+      </div>
+      <input type="file" id="file-in" accept="image/*" hidden>
+      <div id="ocr-status"></div>
+      <div id="ocr-progress"><i></i></div>
+    </div>
+    <div class="ocr-result" id="ocr-result">
+      <div class="stage">
+        <img id="ocr-img" alt="辨識結果">
+        <svg class="overlay" id="ocr-overlay"></svg>
+      </div>
+      <div class="ocr-lines" id="ocr-lines"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/ort/ort.min.js"></script>
+<script src="assets/narrator.js"></script>
+<script src="assets/ocr.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

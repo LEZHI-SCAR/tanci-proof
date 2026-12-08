@@ -1,0 +1,201 @@
+/* ═══════════════════════════════════════════════════
+   弹词古籍 · 对照阅读  —— 视觉基因取自《歷代帝王世系圖》
+   宣纸 × 硃丝栏 × 版框 × 楷体；硃色 #a8341f 为全站唯一强调色
+   ═══════════════════════════════════════════════════ */
+:root{
+  --paper:#f7f1e1;  --paper-edge:#efe6d0;  --bg:#ded3ba;
+  --ink:#1c1a17;    --ink-soft:#4a4238;    --ink-faint:#8a7f6e;
+  --zhu:#a8341f;    --zhu-deep:#8a2413;
+  --rule:rgba(168,52,31,.15);
+  --frame:#2f2318;  --line:#9a6a4a;  --line-soft:#c49a78;
+  --lh:1.9;  --rule-w:1.25px;
+  --fs-body:21px;   --fs-note:14px;  --fs-sm:12.5px;
+  --kai:"Times New Roman","標楷體","DFKai-SB","KaiTi","楷体","STKaiti","Kaiti SC","BiauKai","TW-Kai","Noto Serif CJK SC",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:#ded3ba;
+  background-image:radial-gradient(circle at 18% 8%,rgba(255,255,255,.5),transparent 42%),
+                   radial-gradient(circle at 82% 92%,rgba(255,255,255,.35),transparent 40%);
+  font-family:var(--kai);color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:rgba(168,52,31,.22)}
+
+/* ── 置顶朱栏 ─────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:900;display:flex;align-items:stretch;
+  background:linear-gradient(#b5342a,#9d2a1f);
+  border-bottom:3px solid #7a1e13;
+  box-shadow:0 5px 18px rgba(85,25,12,.4);
+}
+.topbar .brand{
+  padding:10px 22px;color:#fdf3e6;letter-spacing:.28em;text-indent:.28em;
+  font-size:19px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.22);
+}
+.tab{
+  border:none;background:transparent;cursor:pointer;font-family:inherit;
+  color:#fdf3e6;font-size:16px;letter-spacing:.2em;text-indent:.2em;
+  padding:10px 26px;opacity:.78;position:relative;
+  border-left:1px solid rgba(255,255,255,.14);
+  transition:opacity .16s,background .16s,color .16s;
+}
+.tab:hover{opacity:1;background:rgba(255,255,255,.08)}
+.tab.active{opacity:1;background:#fdf3e6;color:#9d2a1f}
+.topbar .spring{flex:1}
+.page-nav{display:flex;align-items:center;gap:6px;padding:0 18px;color:#fdf3e6;font-size:14px}
+.page-nav button{
+  background:transparent;border:1px solid rgba(255,255,255,.4);color:#fdf3e6;
+  font-family:inherit;font-size:14px;border-radius:4px;padding:3px 12px;cursor:pointer;
+  transition:background .16s;
+}
+.page-nav button:hover{background:rgba(255,255,255,.12)}
+.page-nav button:disabled{opacity:.35;cursor:default}
+
+/* ── 版框（全站唯一的"容器"语言）──────── */
+main{max-width:1180px;margin:0 auto;padding:30px 18px 80px}
+.ban-kuang{
+  border:2.5px solid var(--frame);outline:1px solid var(--frame);
+  outline-offset:3px;background:var(--paper);
+  box-shadow:0 10px 30px rgba(60,40,20,.18);
+  margin-bottom:34px;
+}
+.ban-head{
+  display:flex;align-items:baseline;gap:16px;
+  padding:14px 26px 10px;border-bottom:1.5px solid var(--frame);
+  background:linear-gradient(rgba(168,52,31,.05),transparent);
+}
+.ban-head h2{font-size:22px;font-weight:400;letter-spacing:.14em}
+.ban-head h2 b{color:var(--zhu);font-weight:400}
+.ban-head .sub{font-size:13px;color:var(--ink-faint);letter-spacing:.1em}
+.ban-head .spring{flex:1}
+.ban-head .hint{font-size:12.5px;color:var(--ink-faint)}
+.ban-body{display:flex;min-height:520px}
+
+/* ── 左：原页 ─────────────────────────── */
+.scan-pane{
+  flex:1.08;position:relative;padding:20px 22px;
+  border-right:1px solid var(--frame);
+  background:
+    linear-gradient(rgba(168,52,31,.04),transparent 60%),
+    var(--paper);
+}
+.scan-stage{position:relative;display:flex;justify-content:center}
+.scan-stage img{display:block;max-width:100%;height:auto;border:1px solid var(--line-soft)}
+.scan-stage svg.overlay{
+  position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;
+}
+.overlay rect.cell{
+  fill:rgba(168,52,31,0);stroke:rgba(168,52,31,0);stroke-width:1.6;
+  transition:fill .12s,stroke .12s;pointer-events:auto;cursor:pointer;
+}
+.overlay rect.cell:hover{fill:rgba(168,52,31,.10);stroke:rgba(168,52,31,.75)}
+.overlay rect.cell.lit{fill:rgba(168,52,31,.16);stroke:var(--zhu)}
+.overlay rect.cell.noteglyph{stroke:rgba(168,52,31,.4);stroke-dasharray:3 3}
+.scan-pane .cap{font-size:12.5px;color:var(--ink-faint);margin-top:12px;line-height:1.7}
+.scan-pane .cap b{color:var(--zhu);font-weight:400}
+
+/* ── 右：現代閱讀版（硃丝栏）──────────── */
+/* 字号對齊《歷代帝王世系圖》「查看」模式正文：28pt ≈ 37.3px，行高 1.9 */
+.modern-pane{flex:1;padding:22px 30px;position:relative;overflow:auto}
+.modern-text{
+  font-size:37.3px;line-height:var(--lh);letter-spacing:.04em;
+  /* 硃丝栏：横格线与行盒同律 */
+  background-image:linear-gradient(to bottom,transparent calc(var(--lh) * 1em - 1.25px),
+                   var(--rule) calc(var(--lh) * 1em - 1.25px),
+                   var(--rule) calc(var(--lh) * 1em));
+  background-size:100% calc(var(--lh) * 1em);
+}
+.modern-text .tk{
+  border-radius:2px;cursor:pointer;transition:background .12s;
+  padding:1px 0;
+}
+.modern-text .tk:hover{background:rgba(168,52,31,.10)}
+.modern-text .tk.lit{background:rgba(168,52,31,.18);box-shadow:0 0 0 1px rgba(168,52,31,.5)}
+.modern-text .tk.uv{color:var(--ink-faint);border-bottom:1px dotted rgba(138,127,110,.7)}
+.modern-text .tk.punct{color:var(--ink-soft)}
+.modern-text sup.nt{
+  color:var(--zhu);font-size:17px;margin-left:2px;cursor:pointer;
+  border-bottom:1px solid rgba(168,52,31,.4);
+}
+.modern-text .sent.on{background:rgba(250,238,218,.9)}
+
+/* 校记浮层 */
+.note-pop{
+  position:absolute;z-index:50;max-width:360px;
+  background:#fdf8ec;border:1.5px solid var(--zhu);padding:12px 16px;
+  font-size:14px;line-height:1.8;color:var(--ink);
+  box-shadow:0 6px 20px rgba(85,25,12,.25);
+}
+.note-pop .tag{color:var(--zhu);letter-spacing:.2em}
+.note-pop .kb{font-size:17px}
+.note-pop .arrow{color:var(--zhu);margin:0 6px}
+
+/* ── 播放条 ─────────────────────────── */
+.player{
+  border-top:1.5px solid var(--frame);display:flex;align-items:center;
+  gap:14px;padding:12px 26px;background:linear-gradient(rgba(47,35,24,.04),transparent);
+}
+.player .pbtn{
+  width:44px;height:44px;border-radius:50%;border:1.5px solid var(--zhu);
+  background:transparent;cursor:pointer;position:relative;flex-shrink:0;
+  transition:background .16s;
+}
+.player .pbtn:hover{background:rgba(168,52,31,.08)}
+.player .pbtn::after{
+  content:"";display:block;margin:auto;
+  border-left:14px solid var(--zhu);border-top:9px solid transparent;
+  border-bottom:9px solid transparent;transform:translateX(3px);
+}
+.player .pbtn.playing::after{
+  border-left:none;width:12px;height:16px;
+  border-left:4px solid var(--zhu);border-right:4px solid var(--zhu);
+  transform:none;margin:auto;
+}
+.player .meta{flex:1;min-width:0}
+.player .meta .t1{font-size:14px;letter-spacing:.1em}
+.player .meta .t2{font-size:12px;color:var(--ink-faint);margin-top:2px}
+.player .bar{height:4px;background:rgba(47,35,24,.14);border-radius:2px;margin-top:7px;position:relative;cursor:pointer}
+.player .bar i{position:absolute;left:0;top:0;height:100%;background:var(--zhu);border-radius:2px;width:0}
+.player .du{font-size:12.5px;color:var(--ink-faint);white-space:nowrap}
+.player .mode{
+  display:flex;border:1px solid var(--line-soft);border-radius:4px;overflow:hidden;flex-shrink:0;
+}
+.player .mode button{
+  border:none;background:transparent;font-family:inherit;font-size:12.5px;
+  padding:5px 12px;cursor:pointer;color:var(--ink-soft);letter-spacing:.1em;
+}
+.player .mode button.on{background:var(--zhu);color:#fdf3e6}
+
+/* ── 現場辨識頁 ──────────────────────── */
+.drop-wrap{padding:60px 40px;text-align:center}
+.dropzone{
+  border:2px dashed rgba(168,52,31,.5);outline:1px dashed rgba(168,52,31,.25);
+  outline-offset:6px;padding:70px 30px;cursor:pointer;transition:background .2s;
+}
+.dropzone.drag{background:rgba(168,52,31,.06)}
+.dropzone .big{font-size:24px;letter-spacing:.18em;color:var(--ink-soft)}
+.dropzone .sm{font-size:13px;color:var(--ink-faint);margin-top:14px;line-height:1.9}
+.dropzone .zhu{color:var(--zhu)}
+#ocr-status{margin-top:26px;font-size:14px;color:var(--ink-soft);line-height:1.9;min-height:24px}
+#ocr-progress{width:min(420px,80%);height:5px;margin:14px auto 0;background:rgba(47,35,24,.12);border-radius:3px;overflow:hidden;display:none}
+#ocr-progress i{display:block;height:100%;width:0;background:var(--zhu)}
+.ocr-result{display:none;padding:26px 30px;border-top:1px solid var(--frame)}
+.ocr-result .stage{position:relative;display:flex;justify-content:center;margin-bottom:20px}
+.ocr-result img{max-width:100%;border:1px solid var(--line-soft)}
+.ocr-lines{font-size:16px;line-height:2;letter-spacing:.04em;text-align:left;max-width:760px;margin:0 auto}
+.ocr-lines .ln{border-bottom:1px solid rgba(168,52,31,.1);padding:4px 0;cursor:default}
+.ocr-lines .ln:hover{background:rgba(168,52,31,.06)}
+.ocr-lines .conf{color:var(--ink-faint);font-size:12px;margin-left:10px}
+
+footer{
+  text-align:center;font-size:12.5px;color:var(--ink-faint);
+  padding:20px 0 40px;letter-spacing:.14em;line-height:2;
+}
+footer .zhu{color:var(--zhu)}
+
+@media (max-width:900px){
+  .ban-body{flex-direction:column}
+  .scan-pane{border-right:none;border-bottom:1px solid var(--frame)}
+}

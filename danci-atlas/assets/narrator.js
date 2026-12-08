@@ -143,6 +143,6 @@ window.Narrator = (function () {
   }
 
   return { load, play, stop, setMode, setMusic, setVol, progress,
-           totalSec, curSec, bg, song,
+           totalSec, curSec, bg, song, sents,
            get playing() { return playing; } };
 })();

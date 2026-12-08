@@ -122,6 +122,10 @@
     $("#np-state").textContent = on ? "· 朗讀中" : "· 未播放";
   }
   $("#play").addEventListener("click", () => {
+    if (window.speechSynthesis &&
+        !speechSynthesis.getVoices().some(v => /^zh|cmn/i.test(v.lang))) {
+      $("#np-state").textContent = "· 未检测到中文语音包（建议用 Edge 浏览器）";
+    }
     if (Narrator.playing) { Narrator.stop(); setPlay(false); }
     else { Narrator.play(); setPlay(true); }
   });

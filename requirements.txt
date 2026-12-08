@@ -1,0 +1,25 @@
+# 明清弹词刻本智能校对流水线 · 第三方依赖
+# 按脚本 import 频次统计（numpy 362 / opencc 154 / torch 89 / PIL 77 ...）
+
+# 数值与图像
+numpy>=1.24
+Pillow>=10.0
+opencv-python>=4.8
+
+# OCR / 版面
+rapidocr_onnxruntime>=1.3
+onnxruntime>=1.16
+pypdfium2>=4.20
+PyMuPDF>=1.23          # import fitz
+
+# 繁简转换
+opencc-python-reimplemented>=0.1.7
+zhconv>=1.4
+
+# 加标模型（可选：无模型权重时仅影响加标阶段）
+torch>=2.0
+transformers>=4.30
+
+# 说明：
+# - 模型权重不在此文件，见 README「数据不入库」；权重可从公开源重新下载或按训练脚本重建。
+# - 人工校字工作台（work/d_adjudicate/workbench.html）零依赖，双击 HTML 即可用。

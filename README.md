@@ -132,18 +132,32 @@
 
 ```
 .
-├── *.py                     各阶段脚本（顶层 ~750 个）
-├── docs/                    手册与设计文档
+├── README.md                本文件
+├── requirements.txt         第三方依赖声明
+├── *.py                     98 个核心脚本（核心最终产物，见下）
+├── docs/                    7 篇手册与设计文档
 │   ├── 榴花梦校订工程-交接手册.md        ← 工程主线（自包含）
 │   ├── 明清刻本智能校对系统-产品说明.md   ← 对外方法与评测
 │   ├── 通用校对工具链.md                 ← 五阶段抽象 + 人工裁决层（§十）
-│   ├── 训练材料选型决策.md
-│   └── 回目重建技术文档.md
-├── work/
-│   ├── d_adjudicate/        ★ 人工校字工作台（HTML + 数据 + 回归脚本）
-│   └── ...                  过程脚本
-└── corpus/ gold_jingdian/ layout/ geom/   语料与版面模型
+│   └── 训练材料选型决策.md / 回目重建技术文档.md / LLM通道接入指南.md / 交接提示词.md
+├── work/d_adjudicate/       ★ 人工校字工作台（单文件 HTML + 数据 + 3443 张证据图 + 回归脚本）
+└── (本机专有，不入库)        books/ models/ djvu_work/ pdata*/ ...
 ```
+
+### 根目录 98 个核心脚本（按阶段）
+
+| 阶段 | 脚本 |
+|---|---|
+| 公共库 | `bookkit.py` `book_registry.py` `paths.py` `zhconv.py` `huifix.py` `hui_global.py` `couplet_source_check.py` `tanci_rules.py` … |
+| 取像/制底 | `djvu_render.py` `djvu_split.py` `rebuild_scans.py` `bsocr_run.py` `ocr_reorder.py` `ocr_rerun_reorder.py` `ocr_tyh_jie_mp.py` `jie_grid.py` … |
+| 章目/回目 | `build_hui_patch.py` `hui_patch_apply.py` `banxin_meta.py` `hui_authority.py` `tyh_toc.py` `tyh_chapters.py` `lhm_vol_anchor.py` … |
+| 对齐主线 | `lhm_align_row7.py` `lhm_align_dp11.py` `lhm_align_mono11.py` `lhm_align_reloc.py` `lhm_split_longrows.py` `lhm_split_rescue.py` … |
+| 定字/加标 | `prep_punct_data6.py` `train_punct_bert.py` `bert_fast.py` `punct_decide.py` `verse_layer.py` `trad_scan.py` `trad_diff.py` … |
+| 成品生成 | `build_lhm_teng3.py` `build_lhm_fill_table2.py` `lhm_make_product6.py` `build_final.py` `build_d_llm_adjudicate.py` … |
+| 质检/验收 | `qc_all_books.py` `qc_lhm_product.py` `verify_teng3_delivery.py` `verify_couplets_from_source.py` … |
+
+> 另有 652 个 `probe_*` / `diag_*` / `test_*` / 迭代版脚本**保留在本机但不入库**——
+> 它们是过程性探针与一次性实验，不是最终产物（本地一份没删，git 历史 `e5ac833` 中可随时取回）。
 
 ---
 
@@ -156,14 +170,16 @@
 | 扫描件与 OCR 原文 | `books/` `djvu_work/` `pages/` | 体积 + 数字化版权 |
 | 正文文本产物 | `pdata*/` `ft_out/` `trad_corpus/` | 书籍正文（版权） |
 | 模型权重 | `models/` `*.pt` `*.onnx` `*.pkl` | 体积（6.5 GB） |
-| 证据图 / 页面图 | `work/d_adjudicate/packs/*/zoom/` `zoom_all/` `crops/` | 可由脚本重建 |
+| 页面图 / 旧版全量证据 | `work/d_adjudicate/zoom_all/` `crops/` `glyph_crops/` | 可由脚本重建；★ **工作台所需的 3443 张证据图已入库** |
 | 第三方库 | `paddleocr_repo/` `unihan/` | 外部项目 |
 | 缓存与日志 | `__pycache__/` `logs/` `*.npz` | 可再生 |
 
-⇒ **本仓库 ≈ 903 个文件 / 31 MB**，全是代码、文档与工作台资产。
+⇒ **本仓库 ≈ 4348 个文件 / 58 MB**（含 3443 张证据图），全是代码、文档与工作台资产。
+
+★ **clone 下来即可离线校字**：`workbench.html` 双击打开，证据图、批次数据、判定脚本全在其中，无需任何数据重建。
 
 重建扫描件：`python rebuild_scans.py`（含 `--check` 自检）；
-重建证据图：`python work/d_adjudicate/build_yuchuanyuan_zoom.py` / `build_jinyuan_pack.py`。
+证据图重建（仅在本机证据图丢失时需要）：`python work/d_adjudicate/build_yuchuanyuan_zoom.py` / `build_jinyuan_pack.py`。
 
 ---
 

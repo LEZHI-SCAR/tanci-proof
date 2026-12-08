@@ -30,6 +30,13 @@
     $("#scan-img").src = DATA + meta.img;
     renderOverlay(meta);
     renderModern();
+    // ★ 朗读句表加载（此前遗漏调用，导致 sents 恒为空——点播放只有音乐）
+    Narrator.load(pageData.tokens, document.querySelector("#modern"),
+      si => {
+        document.querySelectorAll(".modern-text .tk.on").forEach(x => x.classList.remove("on"));
+        const sent = Narrator.sents && Narrator.sents[si];
+        if (sent) sent.tokens.forEach(t => { if (t.el) t.el.classList.add("on"); });
+      });
   }
 
   function renderOverlay(meta) {
